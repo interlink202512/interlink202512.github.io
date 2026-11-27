@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="(주)인터링크 — 영상 분석, 영상 관리, 인터컴, 통합 관제와 원격 관리 솔루션을 소개합니다.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#151a45">
+  <title>(주)인터링크 | 현장을 연결하는 관제 기술</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+  <header class="header">
+    <a class="brand" href="#" aria-label="인터링크 처음으로"><img src="assets/logo.svg" width="360" height="190" alt="INTERLINK"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">메뉴</button>
+    <nav id="navigation" aria-label="주 메뉴"><a href="#solutions">제품·솔루션</a><a href="#approach">연결의 방향</a><a href="#company">회사소개</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">현장을 연결하는 관제 기술</p>
+        <h1 id="hero-title">각각의 신호를,<br><span>하나의 상황으로.</span></h1>
+        <p class="hero-description">영상과 음성, 장비의 상태를 연결합니다.<br>InterLink는 현장을 이해하고 대응하는<br class="desktop-break"> 관제 솔루션을 만듭니다.</p>
+        <a class="button primary" href="#solutions">솔루션 살펴보기</a>
+        <div class="hero-footnote"><span class="line"></span>영상 분석 · 영상 관리 · 인터컴 · 통합 관제</div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-heading"><span>InterLink 제품 미리보기</span><span class="real-label">실제 제품 UI</span></div>
+        <button class="image-button" data-zoom="assets/avas-live.png" data-caption="AVAS — AvasDemo 시연 영상을 재생한 실제 AvasManager UI" aria-label="AVAS 실제 제품 화면 크게 보기"><img src="assets/avas-live.png" width="1920" height="1038" alt="AvasDemo 시연 영상을 재생하는 실제 AVAS 화면. 네 카메라 영상, 사람 검출 상자와 경보 패널." fetchpriority="high"></button>
+        <div class="visual-caption"><div><strong>AVAS · 영상 분석</strong><span>영상과 경보를 함께 확인하는 관제 화면</span></div><span>AvasManager</span></div>
+        <p class="capture-note">AvasDemo 시연 영상을 재생한 실제 제품 화면입니다.</p>
+      </div>
+    </section>
+    <div class="product-strip" aria-label="솔루션 구성"><a href="#solutions" data-select="avas"><b>AVAS</b><span>영상 분석</span></a><a href="#solutions" data-select="avms"><b>AVMS</b><span>영상 관리</span></a><a href="#solutions" data-select="itp"><b>PCCS</b><span>인터컴</span></a><a href="#solutions" data-select="cmcs"><b>CMCS</b><span>통합 관제</span></a><a href="#solutions" data-select="dmrs"><b>DMRS</b><span>원격 관리</span></a></div>
+    <section class="section solutions" id="solutions" aria-labelledby="solutions-title">
+      <div class="section-heading"><div><p class="eyebrow">제품·솔루션</p><h2 id="solutions-title">현장의 역할에 맞게.<br>운영의 흐름에 가깝게.</h2></div><p>영상 확인, 호출 대응, 장비 관리.<br>업무별 제품과 개발 중인 솔루션을 살펴보세요.</p></div>
+      <div class="product-tabs" role="tablist" aria-label="제품 선택">
+        <button id="tab-itp" role="tab" aria-controls="product-panel" aria-selected="true" data-product="itp">PCCS <span>인터컴</span></button>
+        <button id="tab-avas" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="avas">AVAS <span>영상 분석</span></button>
+        <button id="tab-dmrs" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="dmrs">DMRS <span>원격 관리</span></button>
+        <button id="tab-avms" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="avms">AVMS <span>영상 관리</span></button>
+        <button id="tab-cmcs" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="cmcs">CMCS <span>통합 관제</span></button>
+      </div>
+      <div id="product-panel" class="product-panel" role="tabpanel" aria-labelledby="tab-itp" tabindex="0"></div>
+      <noscript><p>제품별 화면 전환에는 JavaScript가 필요합니다. 위의 실제 AVAS 화면과 아래의 회사소개는 그대로 볼 수 있습니다.</p></noscript>
+    </section>
+    <section class="approach section" id="approach" aria-labelledby="approach-title">
+      <div class="section-heading"><div><p class="eyebrow">연결의 방향</p><h2 id="approach-title">현장의 정보가<br>대응으로 이어지도록.</h2></div><p>InterLink가 지향하는 관제의 흐름입니다.<br>제품별 구현 범위에 맞춰 연결을 확장합니다.</p></div>
+      <div class="flow"><article><span class="flow-symbol" aria-hidden="true">◎</span><h3>현장을 확인하고</h3><p>카메라 영상, 인터컴 호출,<br>장비의 상태를 살핍니다.</p><div class="flow-tags">AVAS · AVMS · PCCS</div></article><article><span class="flow-symbol" aria-hidden="true">▦</span><h3>상황을 이해하고</h3><p>경보와 위치 정보를 통해<br>어디에 주의가 필요한지 파악합니다.</p><div class="flow-tags">AVAS · CMCS</div></article><article><span class="flow-symbol" aria-hidden="true">◇</span><h3>운영을 이어갑니다</h3><p>통화·방송과 원격 유지보수로<br>현장의 대응을 돕습니다.</p><div class="flow-tags">PCCS · DMRS</div></article></div>
+      <p class="flow-note">연동 구성은 개발 방향을 설명하는 예시이며, 모든 제품의 연동이 완료되었다는 의미는 아닙니다.</p>
+    </section>
+    <section class="company section" id="company" aria-labelledby="company-title"><div><p class="eyebrow">회사소개 · (주)인터링크</p><h2 id="company-title">사람과 현장 사이,<br><span>InterLink.</span></h2></div><div class="company-copy"><p class="lead">(주)인터링크는 영상·음성·장비 제어를 아우르는 관제 소프트웨어를 개발합니다.</p><p>영상 분석, 영상 관리, 인터컴, 원격 관리 제품을 만들고 통합 관제 영역으로 개발을 이어가고 있습니다.</p><p>각 제품이 맡은 역할을 명확하게 하고, 운영자가 현장의 상태를 이해하기 쉬운 화면과 업무 흐름을 만들어 갑니다.</p></div></section>
+    <section class="brand-closing section" aria-labelledby="closing-title"><div><p class="eyebrow">연결로 만드는 더 나은 내일</p><h2 id="closing-title">현장에 필요한 연결을<br>함께 생각합니다.</h2><a class="button primary" href="#solutions">제품·솔루션 보기</a></div><div class="brand-signature"><img src="assets/logo.svg" width="360" height="190" alt="INTERLINK"><p lang="en">CONNECTING NETWORK<br><strong>A BETTER TOMORROW</strong></p></div></section>
+  </main>
+  <footer><a class="footer-name" href="#">(주)인터링크</a><p>© INTERLINK. 모든 권리 보유.</p><span>홈페이지 제작 초안 · 공개 전</span></footer>
+  <dialog id="image-dialog" aria-labelledby="image-caption"><button class="close-dialog" autofocus>닫기</button><img id="dialog-image" alt=""><p id="image-caption"></p></dialog>
+</body>
+</html>
