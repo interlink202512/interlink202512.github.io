@@ -1,62 +1,675 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="(주)인터링크 — 영상 분석, 영상 관리, 인터컴, 통합 관제와 원격 관리 솔루션을 소개합니다.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#151a45">
-  <title>(주)인터링크 | 현장을 연결하는 관제 기술</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="products.js" defer></script>
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="인터링크 — 교정시설 통합 관제·모니터링 솔루션(CMCS·PCCS·AVMS·AVAS·DMRS)">
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+<title>INTERLINK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* 레이아웃: 해시로 나눈 페이지(홈·회사·제품 다섯). 머리·페이지 머리 띠는 남색(로고 세계), 본문은 밝은 종이 / 어두운 종이 */
+:root{
+  --navy-0:#070d22; --navy-1:#0c1636; --navy-2:#13214a; --line:#22335f;
+  --blue:#3f8ef0; --blue-soft:#8cc0ff; --ink:#e9eefb; --ink-2:#a9b6d6; --ink-3:#6f7ea6;
+  --paper:#f4f6fb; --paper-2:#e9edf6; --paper-ink:#121a33; --paper-ink-2:#4a5677; --card:#ffffff; --card-line:#dde3f0;
+  --f-mark:"Montserrat","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0b1330; --paper-2:#0e1838; --paper-ink:#e9eefb; --paper-ink-2:#a9b6d6; --card:#111c40; --card-line:#22335f; color-scheme:dark } }
+:root[data-theme="dark"]{ --paper:#0b1330; --paper-2:#0e1838; --paper-ink:#e9eefb; --paper-ink-2:#a9b6d6; --card:#111c40; --card-line:#22335f; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--paper-ink);font-family:var(--f-body);font-size:16px;line-height:1.75;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--f-mark);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px;border-radius:4px}
+
+/* 로고 */
+.logo-mark{display:block}
+.word{font-family:var(--f-mark);font-weight:700;letter-spacing:.03em;color:#fff;line-height:1}
+.word b{color:var(--blue);font-weight:700}
+
+/* 머리 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy-0)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--navy-0) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .logo-mark{width:44px;height:28px}
+.brand .word{font-size:19px}
+.menu{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.menu a{display:block;padding:8px 12px;color:var(--ink-2);text-decoration:none;font-size:14.5px;border-radius:6px;white-space:nowrap}
+.menu a .c{font-family:var(--f-mark);font-weight:700;font-size:13px;letter-spacing:.03em}
+.menu a:hover{color:var(--ink);background:var(--navy-2)}
+.menu a[aria-current="page"]{color:#fff;background:var(--navy-2)}
+.menu .sep{width:1px;background:var(--line);margin:10px 6px}
+@media (max-width:900px){.nav{flex-wrap:wrap;gap:0;padding-block:8px}.menu{margin:4px 0 0;width:100%}}
+
+/* 공통 페이지 머리 띠 */
+.band{background:radial-gradient(900px 380px at 88% 0%,#1b3a7a66,transparent 60%),linear-gradient(180deg,var(--navy-0),var(--navy-1));color:var(--ink)}
+.band .wrap{padding-block:72px 64px}
+.band h1{font-size:clamp(30px,4.2vw,50px);font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.band .lead{color:var(--ink-2);font-size:18px;max-width:44em;margin-top:18px}
+.band .full{font-family:var(--f-mark);font-size:13px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;margin-top:10px}
+
+section.block{padding-block:84px}
+section.alt{background:var(--paper-2)}
+.sec-head{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:end;margin-bottom:44px}
+.sec-head h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;margin-top:8px}
+.sec-head p{color:var(--paper-ink-2)}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr;gap:12px}}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#2f7ce0}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--blue)}
+
+/* 홈 히어로 */
+.hero .wrap{padding-block:88px 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,54px)}
+.hero h1 em{font-style:normal;color:var(--blue-soft)}
+.tag{font-family:var(--f-mark);font-size:13px;letter-spacing:.32em;color:var(--ink-3);margin-top:28px}
+.hero-mark{position:relative;aspect-ratio:1/1;max-width:100%;display:grid;place-items:center}
+.hero-mark .logo-mark{width:46%}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed #2a4180}
+.ring.r2{inset:14%;border-style:solid;border-color:#1c2e5e}
+.sysdot{position:absolute;font-family:var(--f-mark);font-weight:700;font-size:12px;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:var(--navy-2);border:1px solid var(--line);color:var(--ink-2);transform:translate(-50%,-50%);text-decoration:none}
+.sysdot:hover{border-color:var(--blue);color:#fff}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:56px}.hero-mark{max-width:340px;margin:0 auto;width:100%}}
+
+.facts{background:var(--navy-1);color:var(--ink);border-top:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:26px 20px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:var(--f-mark);font-size:28px;color:var(--blue-soft);font-variant-numeric:tabular-nums}
+.fact span{color:var(--ink-2);font-size:14px}
+@media (max-width:760px){.facts .wrap{grid-template-columns:repeat(2,1fr)}.fact:nth-child(3){border-left:0}.fact{border-top:1px solid var(--line)}}
+
+/* 제품 카드(홈) */
+.pcards{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.pcard{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--card-line);border-radius:12px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
+.pcard:nth-child(4),.pcard:nth-child(5){grid-column:span 3}
+.pcard:hover{border-color:var(--blue);transform:translateY(-2px)}
+.pcard .pc-img{aspect-ratio:16/9;background:var(--navy-1);overflow:hidden;display:grid;place-items:center}
+.pcard .pc-img img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.pcard .pc-img .ph{font-family:var(--f-mark);font-weight:800;font-size:40px;letter-spacing:.06em;color:#24386c}
+.pcard .pc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard .code{font-family:var(--f-mark);font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--blue)}
+.pcard h3{font-size:19px}
+.pcard p{color:var(--paper-ink-2);font-size:14.5px}
+.pcard .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:700;color:var(--blue)}
+@media (max-width:960px){.pcards{grid-template-columns:1fr 1fr}.pcard,.pcard:nth-child(4),.pcard:nth-child(5){grid-column:auto}}
+@media (max-width:620px){.pcards{grid-template-columns:1fr}}
+
+/* 연결도 */
+.flow{overflow-x:auto;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:28px}
+.flow svg{min-width:760px;width:100%;height:auto;display:block}
+.flow text{font-family:var(--f-body)}
+.fl-box{fill:var(--paper);stroke:var(--card-line)}
+.fl-hub{fill:#0c1636;stroke:var(--blue)}
+.fl-t{fill:var(--paper-ink);font-size:14px;font-weight:700}
+.fl-s{fill:var(--paper-ink-2);font-size:12px}
+.fl-ht{fill:#e9eefb;font-size:16px;font-weight:800}
+.fl-hs{fill:#a9b6d6;font-size:12px}
+.fl-line{stroke:var(--blue);stroke-width:1.5;fill:none}
+.fl-out{fill:color-mix(in srgb,var(--blue) 12%,var(--paper));stroke:var(--blue)}
+
+/* 강점 목록 */
+.points{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--card-line)}
+.point{padding:28px 40px 28px 0;border-bottom:1px solid var(--card-line);display:grid;grid-template-columns:120px 1fr;gap:20px}
+.point:nth-child(even){padding:28px 0 28px 28px;border-left:1px solid var(--card-line)}
+.point h3{font-size:17px;margin-bottom:6px}
+.point p{color:var(--paper-ink-2);font-size:15px}
+.point .k{font-family:var(--f-mark);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--blue);padding-top:4px;text-transform:uppercase}
+@media (max-width:860px){.points{grid-template-columns:1fr}.point,.point:nth-child(even){padding:22px 0;border-left:0;grid-template-columns:1fr;gap:4px}}
+
+/* 카드 묶음 */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--card-line);border-radius:12px;padding:28px;min-width:0}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--paper-ink-2);font-size:15px}
+.ico{width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--blue) 14%,transparent);display:grid;place-items:center;margin-bottom:18px;color:var(--blue)}
+@media (max-width:860px){.cards3,.cards2{grid-template-columns:1fr}}
+
+/* 회사 페이지 */
+.vision{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.vision .logo-big{background:var(--navy-1);border-radius:16px;padding:40px 44px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.vision .logo-big .logo-mark{width:200px}
+.vision .logo-big .word{font-size:34px}
+.vision .logo-big .tg{font-family:var(--f-mark);font-size:11.5px;letter-spacing:.3em;color:var(--ink-2);text-align:center;line-height:1.9}
+.vision h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;margin:8px 0 18px}
+.vision p+p{margin-top:12px}
+.vision p{color:var(--paper-ink-2)}
+@media (max-width:860px){.vision{grid-template-columns:1fr}}
+.biz{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.biz a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:12px;background:var(--card);border:1px solid var(--card-line);text-decoration:none}
+.biz a:hover{border-color:var(--blue)}
+.biz .code{font-family:var(--f-mark);font-weight:800;color:var(--blue);font-size:15px}
+.biz b{font-size:15px}
+.biz span{font-size:13.5px;color:var(--paper-ink-2)}
+@media (max-width:960px){.biz{grid-template-columns:1fr 1fr}}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tech .card h3{font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--paper-2);border:1px solid var(--card-line);color:var(--paper-ink-2)}
+@media (max-width:860px){.tech{grid-template-columns:1fr}}
+
+/* 제품 페이지 */
+.pp-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.pp-top .over p+p{margin-top:14px}
+.pp-top .over p{color:var(--paper-ink-2)}
+.pp-top .over h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;margin:8px 0 18px}
+.facts-mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.facts-mini li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 18px;border-radius:10px;background:var(--card);border:1px solid var(--card-line);font-size:15px}
+.facts-mini b{font-size:13px;color:var(--blue);font-weight:700;padding-top:2px}
+@media (max-width:860px){.pp-top{grid-template-columns:1fr}}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--card-line);background:#050a1a;box-shadow:0 30px 70px -30px #0007}
+.gallery figure img{display:block;width:100%;height:auto}
+.gallery figcaption{font-size:14px;color:var(--paper-ink-2);padding:12px 16px;background:var(--card);border-top:1px solid var(--card-line)}
+.thumbs{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.thumbs button{all:unset;cursor:pointer;width:150px;max-width:31%;border-radius:8px;overflow:hidden;border:2px solid var(--card-line);opacity:.7}
+.thumbs button img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.thumbs button[aria-pressed="true"]{border-color:var(--blue);opacity:1}
+.thumbs button:hover{opacity:1}
+.noshot{aspect-ratio:16/7;border:1px dashed var(--card-line);border-radius:12px;display:grid;place-items:center;color:var(--paper-ink-2);font-size:15px;background:var(--card)}
+.fgroups{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.fgroup{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:30px;min-width:0}
+.fgroups .fgroup:last-child:nth-child(odd){grid-column:1/-1}
+.fgroup .fg-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.fgroup .fg-k{font-family:var(--f-mark);font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--blue);text-transform:uppercase}
+.fgroup h3{font-size:20px}
+.fgroup > p{color:var(--paper-ink-2);font-size:15px;margin-bottom:18px}
+.fgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fgroup li{padding-left:18px;position:relative;font-size:15px}
+.fgroup li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+.fgroup li b{display:block;font-size:15px}
+.fgroup li span{color:var(--paper-ink-2);font-size:14px}
+@media (max-width:860px){.fgroups{grid-template-columns:1fr}.fgroup{padding:22px}}
+.progtbl{overflow-x:auto;border:1px solid var(--card-line);border-radius:12px;background:var(--card)}
+.progtbl table{width:100%;border-collapse:collapse;min-width:560px}
+.progtbl th,.progtbl td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--card-line);font-size:15px;vertical-align:top}
+.progtbl tr:last-child td{border-bottom:0}
+.progtbl th{font-size:13px;color:var(--paper-ink-2);font-weight:500;background:var(--paper-2)}
+.progtbl td:first-child{font-family:var(--f-mark);font-weight:700;white-space:nowrap}
+.progtbl td:nth-child(2){white-space:nowrap;color:var(--paper-ink-2)}
+.others{display:flex;flex-wrap:wrap;gap:10px}
+.others a{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;border:1px solid var(--card-line);background:var(--card);text-decoration:none;font-size:15px}
+.others a b{font-family:var(--f-mark);color:var(--blue)}
+.others a:hover{border-color:var(--blue)}
+
+.learn{background:linear-gradient(180deg,var(--navy-1),var(--navy-0));color:var(--ink)}
+.learn .sec-head p{color:var(--ink-2)}
+.lsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lsteps li{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 22px;border:1px solid var(--line);border-radius:12px;background:var(--navy-1)}
+.lsteps li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:44px;width:10px;height:10px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
+.lsteps .ln{font-family:var(--f-mark);font-weight:800;font-size:13px;color:var(--navy-0);background:var(--blue-soft);width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.lsteps b{font-size:17px}
+.lsteps li>span:last-child{color:var(--ink-2);font-size:14.5px}
+.lloop{margin-top:22px;padding:14px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--blue-soft);font-size:14.5px;text-align:center}
+@media (max-width:860px){.lsteps{grid-template-columns:1fr}.lsteps li:not(:last-child)::after{display:none}}
+footer{background:var(--navy-0);color:var(--ink-3);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:34px;display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
+footer .brand .logo-mark{width:38px;height:24px}
+footer .brand .word{font-size:16px}
+
+@media (prefers-reduced-motion:no-preference){
+  .ring.spin{animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+</style>
+
 </head>
 <body>
-  <a class="skip-link" href="#main">본문으로 이동</a>
-  <header class="header">
-    <a class="brand" href="#" aria-label="인터링크 처음으로"><img src="assets/logo.svg" width="360" height="190" alt="INTERLINK"></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">메뉴</button>
-    <nav id="navigation" aria-label="주 메뉴"><a href="#solutions">제품·솔루션</a><a href="#approach">연결의 방향</a><a href="#company">회사소개</a></nav>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <p class="eyebrow">현장을 연결하는 관제 기술</p>
-        <h1 id="hero-title">각각의 신호를,<br><span>하나의 상황으로.</span></h1>
-        <p class="hero-description">영상과 음성, 장비의 상태를 연결합니다.<br>InterLink는 현장을 이해하고 대응하는<br class="desktop-break"> 관제 솔루션을 만듭니다.</p>
-        <a class="button primary" href="#solutions">솔루션 살펴보기</a>
-        <div class="hero-footnote"><span class="line"></span>영상 분석 · 영상 관리 · 인터컴 · 통합 관제</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#3f8ef0"/></linearGradient>
+    <linearGradient id="lg3" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="130" y2="0"><stop offset="0" stop-color="#3f8ef0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="lg4" gradientUnits="userSpaceOnUse" x1="335" y1="110" x2="240" y2="215"><stop offset="0" stop-color="#b9d6ff"/><stop offset="1" stop-color="#3f8ef0"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 375 236">
+      <g fill="none" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#ffffff" d="M148 20 L58 124 Q50 140 72 140 L128 140"/>
+        <path stroke="url(#lg2)" d="M133 125 L211 41 Q219 33 233 33 L353 33"/>
+        <path stroke="url(#lg3)" d="M18 190 L186 190 Q199 190 207 179 L268 93"/>
+        <path stroke="url(#lg4)" d="M335 110 L240 215"/>
+      </g>
+      <circle cx="148" cy="20" r="18" fill="#ffffff"/>
+      <circle cx="353" cy="33" r="18" fill="#3f8ef0"/>
+      <circle cx="18" cy="190" r="18" fill="#3f8ef0"/>
+      <circle cx="268" cy="93" r="18" fill="#eaf2ff"/>
+      <circle cx="335" cy="110" r="18" fill="#b9d6ff"/>
+      <circle cx="240" cy="215" r="18" fill="#3f8ef0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="INTERLINK 처음으로">
+      <svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="word">INTER<b>LINK</b></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#company">회사 소개</a></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><a href="#cmcs"><span class="c">CMCS</span> 통합 관제</a></li>
+      <li><a href="#pccs"><span class="c">PCCS</span> 인터컴</a></li>
+      <li><a href="#avms"><span class="c">AVMS</span> 영상 관리</a></li>
+      <li><a href="#avas"><span class="c">AVAS</span> AI 분석</a></li>
+      <li><a href="#dmrs"><span class="c">DMRS</span> 원격 관리</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ===== 홈 ===== -->
+<div data-view="home">
+  <section class="band hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Integrated Correctional Security</div>
+        <h1>교정시설의 모든 신호를<br><em>하나의 관제</em>로 잇습니다</h1>
+        <p class="lead">방마다의 인터컴과 비상벨, 수백 대의 CCTV, AI 영상 분석, 그리고 그 모두를 지키는 장비 관리까지. 인터링크는 교정시설 통합 관제·모니터링 솔루션을 직접 설계하고 개발합니다.</p>
+        <div class="btns" style="margin-top:30px">
+          <a class="btn primary" href="#products-home">제품 보기</a>
+          <a class="btn ghost" href="#company">회사 소개</a>
+        </div>
+        <div class="tag">CONNECTING NETWORK · A BETTER TOMORROW</div>
       </div>
-      <div class="hero-visual">
-        <div class="visual-heading"><span>InterLink 제품 미리보기</span><span class="real-label">실제 제품 UI</span></div>
-        <button class="image-button" data-zoom="assets/avas-live.png" data-caption="AVAS — AvasDemo 시연 영상을 재생한 실제 AvasManager UI" aria-label="AVAS 실제 제품 화면 크게 보기"><img src="assets/avas-live.png" width="1920" height="1038" alt="AvasDemo 시연 영상을 재생하는 실제 AVAS 화면. 네 카메라 영상, 사람 검출 상자와 경보 패널." fetchpriority="high"></button>
-        <div class="visual-caption"><div><strong>AVAS · 영상 분석</strong><span>영상과 경보를 함께 확인하는 관제 화면</span></div><span>AvasManager</span></div>
-        <p class="capture-note">AvasDemo 시연 영상을 재생한 실제 제품 화면입니다.</p>
+      <div class="hero-mark">
+        <div class="ring spin" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+        <svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg>
+        <a class="sysdot" href="#cmcs" style="left:50%;top:2%">CMCS</a>
+        <a class="sysdot" href="#avas" style="left:96%;top:36%">AVAS</a>
+        <a class="sysdot" href="#avms" style="left:80%;top:92%">AVMS</a>
+        <a class="sysdot" href="#pccs" style="left:20%;top:92%">PCCS</a>
+        <a class="sysdot" href="#dmrs" style="left:4%;top:36%">DMRS</a>
       </div>
-    </section>
-    <div class="product-strip" aria-label="솔루션 구성"><a href="#solutions" data-select="avas"><b>AVAS</b><span>영상 분석</span></a><a href="#solutions" data-select="avms"><b>AVMS</b><span>영상 관리</span></a><a href="#solutions" data-select="itp"><b>PCCS</b><span>인터컴</span></a><a href="#solutions" data-select="cmcs"><b>CMCS</b><span>통합 관제</span></a><a href="#solutions" data-select="dmrs"><b>DMRS</b><span>원격 관리</span></a></div>
-    <section class="section solutions" id="solutions" aria-labelledby="solutions-title">
-      <div class="section-heading"><div><p class="eyebrow">제품·솔루션</p><h2 id="solutions-title">현장의 역할에 맞게.<br>운영의 흐름에 가깝게.</h2></div><p>영상 확인, 호출 대응, 장비 관리.<br>업무별 제품과 개발 중인 솔루션을 살펴보세요.</p></div>
-      <div class="product-tabs" role="tablist" aria-label="제품 선택">
-        <button id="tab-itp" role="tab" aria-controls="product-panel" aria-selected="true" data-product="itp">PCCS <span>인터컴</span></button>
-        <button id="tab-avas" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="avas">AVAS <span>영상 분석</span></button>
-        <button id="tab-dmrs" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="dmrs">DMRS <span>원격 관리</span></button>
-        <button id="tab-avms" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="avms">AVMS <span>영상 관리</span></button>
-        <button id="tab-cmcs" role="tab" aria-controls="product-panel" aria-selected="false" tabindex="-1" data-product="cmcs">CMCS <span>통합 관제</span></button>
+    </div>
+  </section>
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>5</b><span>하나로 이어지는 시스템</span></div>
+      <div class="fact"><b>12+</b><span>AI 감지 이벤트 종류</span></div>
+      <div class="fact"><b>100%</b><span>자체 개발 소프트웨어</span></div>
+      <div class="fact"><b>24/7</b><span>원격 감시·유지보수</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="products-home">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Products</div><h2>다섯 개의 시스템,<br>하나의 솔루션</h2></div>
+        <p>필요한 시스템만 골라 도입하고 나중에 더해도 같은 관제로 이어집니다. 각 제품을 누르면 자세한 소개로 갑니다.</p>
       </div>
-      <div id="product-panel" class="product-panel" role="tabpanel" aria-labelledby="tab-itp" tabindex="0"></div>
-      <noscript><p>제품별 화면 전환에는 JavaScript가 필요합니다. 위의 실제 AVAS 화면과 아래의 회사소개는 그대로 볼 수 있습니다.</p></noscript>
-    </section>
-    <section class="approach section" id="approach" aria-labelledby="approach-title">
-      <div class="section-heading"><div><p class="eyebrow">연결의 방향</p><h2 id="approach-title">현장의 정보가<br>대응으로 이어지도록.</h2></div><p>InterLink가 지향하는 관제의 흐름입니다.<br>제품별 구현 범위에 맞춰 연결을 확장합니다.</p></div>
-      <div class="flow"><article><span class="flow-symbol" aria-hidden="true">◎</span><h3>현장을 확인하고</h3><p>카메라 영상, 인터컴 호출,<br>장비의 상태를 살핍니다.</p><div class="flow-tags">AVAS · AVMS · PCCS</div></article><article><span class="flow-symbol" aria-hidden="true">▦</span><h3>상황을 이해하고</h3><p>경보와 위치 정보를 통해<br>어디에 주의가 필요한지 파악합니다.</p><div class="flow-tags">AVAS · CMCS</div></article><article><span class="flow-symbol" aria-hidden="true">◇</span><h3>운영을 이어갑니다</h3><p>통화·방송과 원격 유지보수로<br>현장의 대응을 돕습니다.</p><div class="flow-tags">PCCS · DMRS</div></article></div>
-      <p class="flow-note">연동 구성은 개발 방향을 설명하는 예시이며, 모든 제품의 연동이 완료되었다는 의미는 아닙니다.</p>
-    </section>
-    <section class="company section" id="company" aria-labelledby="company-title"><div><p class="eyebrow">회사소개 · (주)인터링크</p><h2 id="company-title">사람과 현장 사이,<br><span>InterLink.</span></h2></div><div class="company-copy"><p class="lead">(주)인터링크는 영상·음성·장비 제어를 아우르는 관제 소프트웨어를 개발합니다.</p><p>영상 분석, 영상 관리, 인터컴, 원격 관리 제품을 만들고 통합 관제 영역으로 개발을 이어가고 있습니다.</p><p>각 제품이 맡은 역할을 명확하게 하고, 운영자가 현장의 상태를 이해하기 쉬운 화면과 업무 흐름을 만들어 갑니다.</p></div></section>
-    <section class="brand-closing section" aria-labelledby="closing-title"><div><p class="eyebrow">연결로 만드는 더 나은 내일</p><h2 id="closing-title">현장에 필요한 연결을<br>함께 생각합니다.</h2><a class="button primary" href="#solutions">제품·솔루션 보기</a></div><div class="brand-signature"><img src="assets/logo.svg" width="360" height="190" alt="INTERLINK"><p lang="en">CONNECTING NETWORK<br><strong>A BETTER TOMORROW</strong></p></div></section>
-  </main>
-  <footer><a class="footer-name" href="#">(주)인터링크</a><p>© INTERLINK. 모든 권리 보유.</p></footer>
-  <dialog id="image-dialog" aria-labelledby="image-caption"><button class="close-dialog" autofocus>닫기</button><img id="dialog-image" alt=""><p id="image-caption"></p></dialog>
+      <div class="pcards" id="pcards"></div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Integration</div><h2>감지부터 조치까지,<br>하나의 흐름으로</h2></div>
+        <p>각 시스템의 이벤트는 CMCS 로 모이고, 운영자가 화면에서 만든 규칙에 따라 영상 팝업·방송·출력으로 이어집니다. 일어난 위치는 도면과 3D 조감도에 바로 표시됩니다.</p>
+      </div>
+      <div class="flow" role="img" aria-label="PCCS, AVAS, AVMS, 외부 센서의 이벤트가 CMCS 로 모여 규칙에 따라 도면 표시, 영상 팝업, 방송·출력으로 이어지고 DMRS 가 모든 장비를 감시하는 구성도">
+        <svg viewBox="0 0 960 360">
+          <rect class="fl-box" x="10" y="20" width="220" height="62" rx="10"/><text class="fl-t" x="28" y="47">PCCS · 인터컴</text><text class="fl-s" x="28" y="68">비상벨 · 호출 · 통화</text>
+          <rect class="fl-box" x="10" y="102" width="220" height="62" rx="10"/><text class="fl-t" x="28" y="129">AVAS · AI 분석</text><text class="fl-s" x="28" y="150">쓰러짐 · 폭행 · 금지구역</text>
+          <rect class="fl-box" x="10" y="184" width="220" height="62" rx="10"/><text class="fl-t" x="28" y="211">AVMS · 영상</text><text class="fl-s" x="28" y="232">카메라 이벤트 · 녹화</text>
+          <rect class="fl-box" x="10" y="266" width="220" height="62" rx="10"/><text class="fl-t" x="28" y="293">센서 · 외부 장치</text><text class="fl-s" x="28" y="314">ONVIF · Modbus · 어댑터</text>
+          <path class="fl-line" d="M230 51 C300 51 300 174 370 174"/><path class="fl-line" d="M230 133 C300 133 300 174 370 174"/><path class="fl-line" d="M230 215 C300 215 300 174 370 174"/><path class="fl-line" d="M230 297 C300 297 300 174 370 174"/>
+          <rect class="fl-hub" x="370" y="112" width="220" height="124" rx="14"/>
+          <text class="fl-ht" x="392" y="152">CMCS</text><text class="fl-hs" x="392" y="176">통합 관제 · 규칙 엔진</text><text class="fl-hs" x="392" y="198">그리고 · 또는 · 차례 · 시간 안</text><text class="fl-hs" x="392" y="220">위치 · 도면 · 3D</text>
+          <path class="fl-line" d="M590 174 C660 174 660 66 730 66"/><path class="fl-line" d="M590 174 H730"/><path class="fl-line" d="M590 174 C660 174 660 282 730 282"/>
+          <rect class="fl-out" x="730" y="36" width="220" height="62" rx="10"/><text class="fl-t" x="748" y="63">도면 · 조감도 표시</text><text class="fl-s" x="748" y="84">어디서 일어났는지 즉시</text>
+          <rect class="fl-out" x="730" y="144" width="220" height="62" rx="10"/><text class="fl-t" x="748" y="171">영상 팝업 · 녹화</text><text class="fl-s" x="748" y="192">해당 카메라 자동 표시</text>
+          <rect class="fl-out" x="730" y="252" width="220" height="62" rx="10"/><text class="fl-t" x="748" y="279">방송 · 출력 연동</text><text class="fl-s" x="748" y="300">비상 안내 · 접점 출력</text>
+          <path d="M300 316 H660" stroke="var(--card-line)" stroke-dasharray="4 4"/>
+          <text class="fl-s" x="480" y="340" text-anchor="middle">DMRS — 모든 장비의 상태 감시 · 원격 유지보수</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Why Interlink</div><h2>운영하기 쉬운<br>시스템을 만듭니다</h2></div>
+        <p>설치 뒤에도 오래 쓰는 시스템이 되도록, 장애 대응과 유지보수까지 제품 안에 넣었습니다.</p>
+      </div>
+      <div class="points">
+        <div class="point"><div class="k">Remote</div><div><h3>현장에 가지 않는 유지보수</h3><p>원격 화면·파일 전송·원격 업데이트와 설치, 배포판 원격 제거까지 관제 PC 에서 처리합니다.</p></div></div>
+        <div class="point"><div class="k">Resilience</div><div><h3>끊겨도 놓치지 않는 비상벨</h3><p>서버 사이 연결이 끊겨도 단말 신호를 직접 받아 비상벨을 받고 통화·해제합니다.</p></div></div>
+        <div class="point"><div class="k">Network</div><div><h3>IP 충돌 자동 감지·수정</h3><p>PC·인터컴 단말·카메라의 IP 중복을 감지하고, 설정에 따라 빈 주소로 스스로 바꿉니다.</p></div></div>
+        <div class="point"><div class="k">Open</div><div><h3>표준으로 열린 연동</h3><p>RTSP·ONVIF 로 영상을 내보내 다른 회사 VMS·NVR 에서도 받고, 외부 프로그램용 연동 창구를 제공합니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 회사 소개 ===== -->
+<div data-view="company" hidden>
+  <section class="band">
+    <div class="wrap">
+      <div class="eyebrow">About Interlink</div>
+      <h1>현장을 아는 사람들이<br>끝까지 만듭니다</h1>
+      <p class="lead">인터링크는 교정시설의 출입·통화·영상·분석·관제를 한 회사의 소프트웨어로 묶는 교정 보안 전문 기업입니다. 통신 규격부터 화면까지 직접 만들기 때문에 시스템 사이가 끊기지 않고, 현장의 요구가 그대로 제품에 들어갑니다.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap vision">
+      <div class="logo-big">
+        <svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="word">INTER<b>LINK</b></span>
+        <span class="tg">CONNECTING NETWORK<br>A BETTER TOMORROW</span>
+      </div>
+      <div>
+        <div class="eyebrow">Vision</div>
+        <h2>네트워크로 잇고,<br>더 안전한 내일을 만듭니다</h2>
+        <p>교정시설에는 수많은 장비가 있습니다. 거실마다 놓인 인터컴, 복도와 운동장의 CCTV, 출입문과 센서, 그리고 그것들을 돌리는 서버와 PC. 따로 들여온 장비가 따로 돌면, 사고가 났을 때 근무자는 여러 화면을 오가며 상황을 맞춰야 합니다.</p>
+        <p>인터링크는 이 장비들을 하나의 네트워크로 잇는 일을 합니다. 비상벨이 울리면 그 방의 카메라가 뜨고, AI 가 쓰러진 사람을 찾으면 도면 위에 위치가 표시되고, 장비 하나가 멈추면 관리자에게 먼저 알립니다. 근무자는 한 화면에서 보고, 판단하고, 조치합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Business</div><h2>사업 분야</h2></div>
+        <p>교정시설 통합 보안을 이루는 다섯 시스템을 직접 개발·공급하고, 설치와 유지보수까지 맡습니다.</p>
+      </div>
+      <div class="biz">
+        <a href="#cmcs"><span class="code">CMCS</span><b>통합 관제</b><span>모든 신호를 도면 위 한 화면에</span></a>
+        <a href="#pccs"><span class="code">PCCS</span><b>거실 인터컴</b><span>비상벨·통화·방송</span></a>
+        <a href="#avms"><span class="code">AVMS</span><b>영상 관리</b><span>스트리밍·녹화·재생</span></a>
+        <a href="#avas"><span class="code">AVAS</span><b>AI 영상 분석</b><span>이상 행동 자동 감지</span></a>
+        <a href="#dmrs"><span class="code">DMRS</span><b>장비 원격 관리</b><span>감시·원격 제어·업데이트</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Technology</div><h2>핵심 기술을<br>직접 만듭니다</h2></div>
+        <p>제품 아래의 기반 라이브러리까지 자체 개발합니다. 외부 제품의 한계에 막히지 않고, 현장에서 문제가 생기면 원인을 끝까지 따라가 고칩니다.</p>
+      </div>
+      <div class="tech">
+        <div class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/></svg></div>
+          <h3>영상 처리</h3>
+          <p>카메라 영상의 수신·디코딩·재전송·녹화까지 전 과정을 직접 구현했습니다.</p>
+          <div class="chips"><span>RTSP 서버·클라이언트</span><span>GPU 디코딩</span><span>ONVIF</span><span>녹화 아카이브</span><span>H.264 재압축</span><span>가상 카메라</span></div>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0116 0"/><path d="M8 12a4 4 0 018 0"/><circle cx="12" cy="12" r="1.5"/><path d="M12 14v6"/></svg></div>
+          <h3>통신·음성</h3>
+          <p>인터컴 단말 통신과 음성, 서버 사이 연동, 원격 제어 통신을 자체 규격으로 만듭니다.</p>
+          <div class="chips"><span>인터컴 프로토콜</span><span>에코 제거</span><span>음량 자동 조절</span><span>원격 화면 전송</span><span>암호화 중계</span></div>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+          <h3>AI · 3D · 이미지</h3>
+          <p>AI 분석 엔진 연동, 3D 조감도, 손그림 도면 인식까지 관제 화면에 필요한 기술을 갖췄습니다.</p>
+          <div class="chips"><span>AI 분석 엔진 연동</span><span>3D 장면</span><span>도면 자동 인식</span><span>사진 보정</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Principles</div><h2>우리가 지키는 것</h2></div>
+        <p>교정시설은 멈추면 안 되는 곳입니다. 제품을 만들고 내보내는 방식에도 원칙이 있습니다.</p>
+      </div>
+      <div class="cards2">
+        <div class="card"><h3>내부망에서 안전하게</h3><p>외부 인터넷 없이 시설 내부망에서 동작합니다. 프로그램 사이 통신은 PC 마다 다른 인증 키로 확인하고, 원격 지원은 필요할 때만 엽니다.</p></div>
+        <div class="card"><h3>실제 장비로 시험</h3><p>가상 단말과 에뮬레이터로 수천 건의 자동 시험을 돌리고, 출시 전에는 실제 인터컴 단말·카메라·여러 대의 PC 로 현장과 같은 조건에서 확인합니다.</p></div>
+        <div class="card"><h3>끊겨도 이어지게</h3><p>서버가 다시 켜지거나 네트워크가 잠시 끊겨도 기록을 잃지 않고 이어 갑니다. 경보와 비상벨은 정확히 한 번 기록됩니다.</p></div>
+        <div class="card"><h3>유지보수까지 제품으로</h3><p>업데이트 파일 하나로 원격 설치·업데이트하고, 실패하면 이전 버전으로 되돌립니다. 판마다 사용 설명서와 수정 사항을 함께 냅니다.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 제품 페이지(스크립트가 채움) ===== -->
+<div data-view="product" hidden id="product-view"></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="INTERLINK 처음으로"><svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg><span class="word">INTER<b>LINK</b></span></a>
+    <span class="addr">(주)인터링크 · (14786) 경기도 부천시 소사구 부광로 228, 525호 (더플랫폼R)</span>
+    <span>© 2026 INTERLINK Co., Ltd. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+const P={
+cmcs:{code:"CMCS",name:"통합 관제",full:"Central Monitoring and Control System",
+ one:"시설의 모든 센서와 이벤트를 받아, 사용자가 만든 규칙대로 조치하고 어디서 일어났는지를 도면 위에 보여 주는 중앙 관제 시스템",
+ card:"모든 신호를 받아 규칙대로 잇고, 위치를 도면·3D 로 보입니다.",
+ over:["CMCS 는 교정시설 관제의 중심입니다. 인터컴 비상벨, AI 분석 경보, 카메라 이벤트, 출입·센서 신호를 한곳에서 받고, 운영자가 화면에서 만든 규칙에 따라 영상 팝업·방송·접점 출력으로 잇습니다.",
+       "사고가 나면 근무자가 가장 먼저 알아야 할 것은 '어디서'입니다. CMCS 는 시설을 사이트·건물·층·구역의 위치 트리로 관리하고, 층마다 도면과 3D 조감도를 두어 이벤트가 일어난 자리를 바로 보여 줍니다.",
+       "도면이 없는 현장도 걱정 없습니다. 손으로 그린 평면도를 사진으로 찍으면 벽과 방을 자동으로 찾아 깨끗한 도면을 만들어 줍니다."],
+ facts:[["구성","관제 서버 + 관제 PC(여러 대)"],["연동","AVAS · PCCS · AVMS · DMRS · ONVIF · Modbus"],["화면","위치 트리 · 2D 도면 · 3D 조감도"],["권한","관리자 · 운영자 계정"]],
+ shots:[["shots/cmcs-map.jpg","관제 화면 — 위치 트리와 시설 배치도"],["shots/cmcs-3d.jpg","3D 조감도 — 건물과 층을 쌓아 시설 전체를 한눈에"]],
+ groups:[
+  ["Monitoring","관제 화면","운영자는 위치 트리와 도면을 오가며 시설 전체를 한눈에 봅니다.",[
+   ["위치 트리","사이트 › 건물 › 층 › 구역을 8단계까지 나누고 찾기·접기로 빠르게 이동합니다."],
+   ["2D 도면","확대·이동이 자유로운 도면 위에 장치와 표시점을 두고, 영역을 누르면 그 위치로 들어갑니다."],
+   ["3D 조감도","층을 쌓은 입체 보기로 건물 전체를 봅니다. 쌓기·펼치기·한 층만 보기와 계단·램프까지 그려집니다."],
+   ["찾아가기","목록에서 위치를 고르면 카메라가 그곳으로 날아가듯 이동합니다."]]],
+  ["Drawing","도면 만들기","도면 파일이 있든 없든 현장에 맞는 도면을 빠르게 만듭니다.",[
+   ["도면 가져오기","PNG·JPG·BMP·PDF 도면을 올리고 축척을 맞춥니다."],
+   ["손그림 도면 인식","사진을 펴고 흑백으로 정리한 뒤 벽 선과 방을 자동으로 찾습니다."],
+   ["그리기 도구","벽·문·창문·울타리, 초소·감시탑 같은 부품, 방·복도·주차 칸, 계단·램프를 그립니다."],
+   ["한 번에 만들기","가로·세로와 층 수만 넣으면 건물과 층이 생기고, 층·건물 복사와 방 배치 템플릿으로 반복 작업을 줄입니다."]]],
+  ["Rules","규칙과 연동","들어온 신호를 어떤 조치로 이을지 운영자가 화면에서 정합니다.",[
+   ["조합 규칙","하나의 입력에 여러 출력, 여러 입력의 그리고·또는·N개 중 M개·차례대로·시간 안 조합을 만듭니다."],
+   ["내장 연동","인터링크 시스템과 ONVIF·Modbus 장치는 설정만으로 연결합니다."],
+   ["외부 어댑터","규격이 다른 장치는 따로 도는 어댑터로 받아 관제 서버를 멈추지 않습니다."]]],
+  ["Operation","운영","여러 관제 PC 가 같은 서버를 함께 씁니다.",[
+   ["계정과 권한","관리자는 도면·규칙을 고치고, 운영자는 관제만 합니다."],
+   ["지도 자료 백업","위치·도면·이미지를 파일 하나로 내보내고 되돌리거나 다른 서버로 옮깁니다."],
+   ["서버 찾기","같은 망의 관제 서버를 자동으로 찾아 연결합니다."]]]]},
+pccs:{code:"PCCS",name:"거실 인터컴",full:"Prison Cell Control System",
+ one:"거실과 출입문의 인터컴 단말을 관리하며 비상벨을 받고, 통화하고, 방송하는 인터컴 관제 시스템",
+ card:"비상벨·호출을 받아 통화하고, 전체 방송과 비상 안내를 보냅니다.",
+ over:["PCCS 는 거실마다 설치된 인터컴 단말과 근무자를 잇습니다. 수용자가 비상벨을 누르면 근무실 화면에 전체 화면 팝업이 뜨고, 그 방의 카메라 영상이 함께 열립니다. 근무자는 한 번 눌러 통화하고, 통화를 마치면 비상벨이 해제됩니다.",
+       "여러 근무실이 각자 인터컴 서버를 갖고 서로 이어집니다. 다른 근무실의 비상벨을 함께 받고, 자리를 비울 때는 다른 근무실로 착신하며, 관리자는 대시보드에서 전체 시설의 단말 상태를 봅니다.",
+       "긴급 상황에는 버튼 한 번으로 등록된 모든 서버의 모든 단말과 근무실 스피커에 화재·대피 같은 안내 방송을 내보냅니다."],
+ facts:[["구성","인터컴 서버 + 매니저 + 비상벨 모니터"],["단말","거실·출입문 인터컴 (자체 펌웨어)"],["모드","근무자 모드 · 관리자 모드"],["연결","여러 근무실 서버 상호 연동"]],
+ shots:[["shots/itp-main.jpg","인터컴 매니저 — 단말 상태판과 수신 목록, 소리·단말 제어"],["shots/itp-popup.jpg","비상벨 영상 팝업 — 통화 중에도 다음 비상벨을 함께 봅니다"],["shots/itp-monitor.jpg","비상벨 모니터 — 여러 서버의 비상벨을 한 화면에 크게"]],
+ groups:[
+  ["Emergency","비상벨","놓치지 않고, 바로 보고, 바로 응답합니다.",[
+   ["전체 화면 팝업","비상벨이 울리면 근무실 화면 맨 앞에 크게 뜨고 경보음이 울립니다."],
+   ["영상 팝업","단말에 연결된 카메라 영상이 함께 뜨고, 필요하면 카메라가 정해 둔 위치로 돌아갑니다."],
+   ["비상벨 모니터","인터컴 서버가 없는 PC 에서도 여러 서버의 비상벨만 크게 보여 줍니다."],
+   ["서버 장애에도 수신","다른 근무실 서버가 꺼져도 단말 신호를 직접 받아 통화·해제합니다."]]],
+  ["Call","통화·방송","1:1 통화부터 시설 전체 방송까지.",[
+   ["1:1 통화와 콜백","호출을 받고, 놓친 호출은 미수신 카드에서 바로 다시 겁니다."],
+   ["그룹 통화·전체 방송","여러 방을 골라 한 번에 말하거나 전체 단말에 방송합니다."],
+   ["비상 안내 방송","녹음된 안내 또는 마이크로 모든 서버·단말·근무실 스피커에 동시에 보냅니다."],
+   ["깨끗한 소리","에코 제거와 측정, 통화 음량 자동 조절으로 하울링 없이 또렷하게 들립니다."]]],
+  ["Console","관제 화면","근무자가 보기 쉬운 단말 상태판.",[
+   ["단말 상태판","정상·호출·통화·비상벨·미수신·오프라인을 색과 테두리로 구분합니다."],
+   ["수신 목록","방마다 카드 하나로 지금 상태와 놓친 내역을 최근 순으로 보여 줍니다."],
+   ["수용자 정보·메모","방마다 수용자와 메모를 두고, 끌어서 다른 방으로 옮깁니다."],
+   ["로그와 상태 저장","시스템 로그를 기간·종류로 찾고, 단말 상태를 엑셀로 저장합니다."]]],
+  ["Network","여러 근무실 연동","근무실 서버끼리 이어 시설 전체를 함께 봅니다.",[
+   ["착신과 스케줄","자리를 비울 때 다른 근무실로 호출을 넘기고, 시간표로 자동 착신합니다."],
+   ["대시보드","관리자는 모든 서버와 단말의 상태를 요약 카드로 봅니다."],
+   ["단말 IP 중복 감지","단말 주소 충돌을 찾아 빈 주소로 자동 수정합니다."],
+   ["설치 도구","단말 검색·설정과 펌웨어·벨소리 업데이트를 여러 대에 동시에 합니다."]]]]},
+avms:{code:"AVMS",name:"영상 관리",full:"Advanced Video Management System",
+ one:"CCTV 영상을 받아 내보내고 녹화하며, 라이브와 녹화 영상을 찾아 보는 영상 관리 시스템",
+ card:"CCTV 를 받아 녹화하고, 라이브·재생·이벤트 검색을 한 곳에서.",
+ over:["AVMS 는 시설의 CCTV 영상을 받아 관제 화면과 다른 시스템에 다시 내보내고, 저장소에 녹화합니다. 카메라가 많아도 보는 사람이 있을 때만 받거나 항상 받도록 고를 수 있고, 카메라 쪽 연결은 하나로 유지합니다.",
+       "녹화는 상시·시간표·이벤트 방식을 카메라마다 고릅니다. 카메라가 움직임을 감지하면 그 앞뒤 구간만 남겨 저장 공간을 아끼고, 중요한 장면은 북마크로 지워지지 않게 보호합니다.",
+       "AI 분석(AVAS)과 인터컴(PCCS)이 붙으면 경보와 비상벨이 이벤트 기록에 함께 남아, 사건 시각으로 바로 재생할 수 있습니다."],
+ facts:[["구성","스트리밍 서비스 + 녹화 서비스 + 관리 프로그램"],["모드","Media Server · Stream Server · Recorder"],["표준","RTSP · ONVIF (PTZ 제어 연동)"],["연동","AVAS · PCCS · SDT-Gateway"]],
+ shots:[["shots/avms-live.jpg","라이브 — 분할 화면과 녹화 표시"],["shots/avms-play.jpg","재생 — 여러 카메라 동기 재생과 날짜별 타임라인"],["shots/avms-cam.jpg","카메라 관리 — 수신 상태·녹화·미리 보기"]],
+ groups:[
+  ["Streaming","스트리밍","카메라 연결은 하나, 보는 곳은 여럿.",[
+   ["카메라 등록","주소 입력이나 ONVIF 검색으로 여러 대를 한 번에 등록하고 그룹으로 정리합니다."],
+   ["재전송","받은 영상을 관제 화면과 다른 서버로 다시 보냅니다. 접속마다 새 계정을 발급해 안전합니다."],
+   ["라이브 분할","1·4·9·16 분할 화면을 저장해 두고 그룹 자동 전환으로 순회합니다."],
+   ["다양한 영상 소스","일반 카메라, AI 분석 영상, 기존 영상 게이트웨이 채널, 인터컴 단말 카메라를 함께 다룹니다."]]],
+  ["Recording","녹화","필요한 영상을 필요한 만큼.",[
+   ["녹화 방식","상시 녹화, 시간표 녹화, 카메라 이벤트 앞뒤만 남기는 이벤트 녹화를 고릅니다."],
+   ["보관과 순환","보관 일수와 남은 공간에 맞춰 오래된 영상부터 정리합니다."],
+   ["북마크 보호","중요한 구간은 보관 기간이 지나도 지워지지 않게 지킵니다."],
+   ["녹화 파일 보호","저장된 파일은 일반 플레이어로 바로 열리지 않게 뒤섞어 저장합니다."]]],
+  ["Playback","재생·검색","사건 시각으로 바로, 원하는 만큼 자세히.",[
+   ["동기 재생","여러 카메라를 같은 시각으로 맞춰 재생합니다."],
+   ["정밀 탐색","거꾸로 재생, 한 프레임 이동, 최대 32배속, 바로 전 영상과 라이브 되감기."],
+   ["이벤트 기록","카메라 이벤트·AI 경보·비상벨·북마크를 날짜와 종류로 찾아 그 시각을 엽니다."],
+   ["내보내기","MKV·MP4 로 내보내고, AI 검출 박스를 그린 영상으로도 내보냅니다."]]],
+  ["Open","열린 연동","다른 회사 시스템과도 함께 씁니다.",[
+   ["외부 공개","카메라를 RTSP 와 ONVIF 장치로 내보내 다른 VMS·NVR 에서 바로 등록합니다."],
+   ["녹화 재생 RTSP","외부 플레이어가 시각을 지정해 녹화 영상을 재생합니다."],
+   ["외부 연동 API","외부 관제 프로그램이 카메라·녹화·이벤트를 조회하고 제어합니다."],
+   ["카메라 IP 중복 감지","같은 주소를 쓰는 장비를 찾아 경고합니다."]]]]},
+avas:{code:"AVAS",name:"AI 영상 분석",full:"AI Video Analyze System",
+ one:"CCTV 영상을 AI 로 분석해 이상 행동과 위험 상황을 실시간으로 알리고, 설치한 현장에서 계속 배우며 정확해지는 지능형 영상 분석 시스템",
+ card:"쓰러짐·폭행·금지구역·화재 등을 AI 가 찾아 바로 알립니다.",
+ over:["근무자가 수백 대의 CCTV 를 모두 지켜볼 수는 없습니다. AVAS 는 GPU 분석 서버가 영상을 쉬지 않고 분석해 쓰러짐·폭행·무반응·화재 같은 위험 상황을 찾고, 그 순간의 스냅숏과 함께 관제 화면에 경보를 띄웁니다.",
+       "카메라마다 용도(거실·복도·운동장·외곽)를 고르면 필요한 감지가 바로 켜지고, 금지구역·선·화장실 문을 영상 위에 그려 세밀하게 조정합니다. 낮과 밤, 시간대마다 다른 감지를 켜는 시간표도 둡니다.",
+       "옷 색으로 수용자와 비수용자를 가려 수용자만 들어가면 안 되는 구역을 지키고, 화장실 인원과 오래 머묾도 셉니다.",
+       "AVAS 는 설치한 뒤에도 현장에서 배웁니다. 근무자가 판정한 경보와 놓친 사건을 모아 그 현장의 조명·카메라 각도·생활 모습에 맞게 모델을 다시 학습하고, 현장의 모든 분석 서버에 새 모델을 배포합니다. 쓸수록 오경보는 줄고 놓치는 사건도 줄어듭니다."],
+ facts:[["구성","분석 서버(GPU) + 관제 PC"],["감지","12종 이상의 이벤트"],["조정","경보 민감도 10단계 · 감지 시간표"],["현장 학습","판정 · 재학습 · 모델 배포"],["연동","AVMS 녹화 · CMCS · 외부 RTSP"]],
+ shots:[["shots/avas-main.jpg","영상 분석 관제 — 검출 박스와 진행 중 경보"],["shots/avas-alarm.jpg","경보 보기 — 스냅숏·대상·신뢰도와 카메라 상태"]],
+ groups:[
+  ["Detection","감지","사람과 상황을 이해하는 AI.",[
+   ["사람의 상태","쓰러짐, 폭행, 오랫동안 움직이지 않는 무반응을 찾습니다."],
+   ["구역과 선","금지구역 체류, 지정 장소 이탈, 선 넘기·담 넘기, 배회, 출입구 통과."],
+   ["시설 안전","화재·연기, 카메라 가림, 동물 침입."],
+   ["화장실·옷색","화장실 인원 초과와 오래 머묾, 옷 색으로 수용자·비수용자 구분."]]],
+  ["Setup","쉬운 설정","현장 사정에 맞게 빠르게.",[
+   ["용도로 등록","거실·복도·운동장·외곽 가운데 고르면 맞는 감지가 켜집니다."],
+   ["영상 위에 그리기","구역·선·화장실 문을 그리고 선 점검으로 제대로 그었는지 확인합니다."],
+   ["민감도와 시간표","경보 민감도 10단계, 시각이나 영상의 주야 판단에 따른 감지 시간표."],
+   ["옷 샘플 등록","영상 속 사람을 눌러 옷 샘플을 등록하고 불필요한 색은 뺍니다."]]],
+  ["Alarm","경보 관제","보고, 확인하고, 기록을 남깁니다.",[
+   ["분할 화면과 검출 박스","분할 영상 위에 사람·동물 검출 박스와 경보를 실시간으로 그립니다."],
+   ["추적 지정","눈여겨볼 사람을 지정해 계속 따라 표시합니다."],
+   ["경보 목록·이력","스냅숏과 함께 확인하고, 기간·종류로 찾아 엑셀과 스냅숏 이미지로 내보냅니다."],
+   ["알림","경보 종류별 경보음을 울리고 관제 화면을 맨 앞으로 불러옵니다."]]],
+  ["Operation","운영","여러 분석 서버를 한 관제에서.",[
+   ["서버 상태","CPU·메모리·GPU 사용률과 분석 속도를 서버마다 봅니다."],
+   ["원격 설정","분석 엔진 설정·재시작과 로그를 관제 PC 에서 다룹니다."],
+   ["분석 영상 공개","검출 박스를 그린 분석 영상을 RTSP 로 다른 시스템에 내보냅니다."],
+   ["저장 위치","경보 기록과 스냅숏을 큰 드라이브로 옮겨 오래 보관합니다."]]],
+  ["Field Learning","현장 학습","설치한 현장에서 배우며 그 현장에 맞게 정확해집니다.",[
+   ["경보 판정","근무자가 경보마다 맞음·오경보를 표시하면 그대로 학습 자료가 됩니다."],
+   ["판정 기록","경보가 나지 않아도 사람의 자세(관절) 기록을 남겨, 영상 없이도 그 현장의 평상시 모습을 배웁니다."],
+   ["놓친 사건 찾기","상시 녹화를 넘겨 보며 경보가 나지 않은 사건을 표시해 다시 배우게 합니다."],
+   ["민감도 추천","판정한 경보를 바탕으로 카메라마다 알맞은 경보 민감도를 추천합니다."],
+   ["학습 서버와 모델 배포","학습 서버가 모은 자료로 모델을 다시 학습하고, 현장의 모든 분석 서버에 새 모델을 배포합니다."],
+   ["안전한 반영","새 모델은 기존 모델과 성능을 비교해 나아질 때만 반영하고, 언제든 이전 모델로 되돌립니다."]]]],
+ learn:{title:"현장에서 배우는 AI",lead:"같은 AI 라도 현장마다 조명, 카메라 각도, 생활 모습이 다릅니다. AVAS 는 설치한 현장의 자료로 스스로 맞춰 갑니다.",
+  steps:[["경보 판정","근무자가 경보를 확인하며 맞음·오경보를 표시하고, 놓친 사건은 녹화에서 찾아 표시합니다."],
+         ["자료 모으기","판정 결과와 자세 기록이 학습 서버에 모입니다. 평상시 기록은 영상 없이 자세 정보만 씁니다."],
+         ["재학습·검증","학습 서버가 모델을 다시 학습하고, 기존 모델과 견줘 나아졌을 때만 다음 단계로 넘깁니다."],
+         ["현장 배포","새 모델을 현장의 모든 분석 서버에 배포합니다. 문제가 있으면 이전 모델로 되돌립니다."]]}},
+dmrs:{code:"DMRS",name:"장비 원격 관리",full:"Device Monitoring and Remote System",
+ one:"시설의 모든 PC 와 프로그램을 감시하고, 원격으로 접속해 고치고, 소프트웨어를 업데이트하는 장비 관리 시스템",
+ card:"모든 PC 상태를 감시하고 원격 접속·업데이트로 현장 출동을 줄입니다.",
+ over:["관제 시스템이 멈추면 시설의 안전이 멈춥니다. DMRS 는 현장의 모든 PC 와 그 위에서 도는 인터링크 프로그램의 상태를 모아 보고, 프로그램이 멈추면 자동으로 다시 실행하며, 이상이 생기면 관리자에게 먼저 알립니다.",
+       "문제가 생기면 관리 PC 에서 바로 그 PC 의 화면에 들어가 조치합니다. 잠금 화면과 Ctrl+Alt+Del 까지 원격으로 다루고, 파일은 화면에 끌어다 놓아 보냅니다.",
+       "새 버전 소프트웨어는 업데이트 파일 하나로 여러 PC 에 한 번에 배포합니다. 전송이 끊겨도 받은 부분부터 이어서 보내고, 실패하면 이전 버전으로 되돌립니다."],
+ facts:[["구성","현장 PC 서비스 + 관리 프로그램"],["원격","같은 망 직접 · 중계 서버 경유"],["배포","여러 PC 동시 · 이어 전송 · 자동 복구"],["보안","PC 인증 · 세션 키 · 암호화 터널"]],
+ shots:[["shots/dmrs-main.jpg","원격 관리자 — PC 상태 대시보드와 이벤트"],["shots/dmrs-remote.jpg","원격 제어 — 연결 상태와 화면 전송"]],
+ groups:[
+  ["Monitoring","감시","문제가 커지기 전에 먼저 압니다.",[
+   ["상태 대시보드","PC 마다 CPU·메모리·온도와 연결 상태를 카드로 봅니다."],
+   ["프로그램 감시","인터링크 프로그램과 서비스가 멈추면 자동으로 다시 실행하고, 원격으로 시작·종료·재시작합니다."],
+   ["로그와 이벤트","서비스 로그를 원격으로 읽고, 연결·경고·오류를 이벤트로 남깁니다."],
+   ["PC IP 중복","주소 충돌을 감지해 알리고 설정에 따라 빈 주소로 바꿉니다."]]],
+  ["Remote","원격 제어","현장에 가지 않고 그 자리에서.",[
+   ["원격 화면","H.264 영상 전송으로 부드럽게, 여러 모니터는 모니터별 창으로 나눠 봅니다."],
+   ["잠금 화면까지","로그인 화면·UAC·Ctrl+Alt+Del 을 원격으로 다룹니다."],
+   ["파일 전송","원격 화면에 파일을 끌어다 놓으면 그 폴더로 보냅니다."],
+   ["소리·클립보드","원격 PC 소리를 듣고 클립보드를 양쪽으로 주고받습니다."]]],
+  ["Deploy","배포","업데이트 파일 하나로 여러 PC 에.",[
+   ["업데이트 만들기","배포판에서 업데이트 파일을 만들고 설치 차례를 정합니다."],
+   ["동시 배포","여러 PC 에 동시에 보내고, 전송이 끊기면 받은 부분부터 이어서 보냅니다."],
+   ["안전한 적용","검증 뒤 적용하고 실패하면 이전 버전으로 되돌립니다."],
+   ["원격 설치·제거","설치된 배포판 목록을 보고 원격으로 설치하거나 지웁니다."]]],
+  ["Relay","인터넷 원격 지원","망이 떨어진 현장도 지원합니다.",[
+   ["중계 서버","현장 PC 와 관리 PC 가 중계 서버로 나가는 연결만으로 만납니다."],
+   ["임시 원격 지원","설치 없이 실행하면 연결 ID 와 접속 코드가 나와 바로 지원받습니다."],
+   ["원격 인증","새 PC 의 인증과 키를 원격으로 넣고 바로 설치까지 이어 갑니다."],
+   ["암호화 터널","모든 중계 연결은 암호화되어 중계 서버도 내용을 볼 수 없습니다."]]]]}
+};
+const ORDER=["cmcs","pccs","avms","avas","dmrs"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById('pcards').innerHTML=ORDER.map(k=>{const p=P[k];const s=p.shots[0];
+ return `<a class="pcard" href="#${k}"><div class="pc-img">${s?`<img src="${s[0]}" alt="${esc(s[1])}" loading="lazy">`:`<span class="ph">${p.code}</span>`}</div>
+ <div class="pc-body"><span class="code">${p.code}</span><h3>${p.name}</h3><p>${p.card}</p><span class="more">자세히 보기 →</span></div></a>`}).join('');
+
+function learnHtml(l){
+ return `<section class="block learn"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Field Learning</div><h2>${l.title}</h2></div><p>${l.lead}</p></div>
+  <ol class="lsteps">${l.steps.map((x,i)=>`<li><span class="ln">${i+1}</span><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol>
+  <div class="lloop">판정 → 학습 → 배포를 되풀이하며 그 현장에 맞게 정확해집니다</div></div></section>`;
+}
+function productHtml(k){
+ const p=P[k];
+ const gal=p.shots.length?`<div class="gallery"><figure><img id="g-img" src="${p.shots[0][0]}" alt="${esc(p.shots[0][1])}"><figcaption id="g-cap">${p.shots[0][1]}</figcaption></figure>
+   ${p.shots.length>1?`<div class="thumbs">${p.shots.map((x,j)=>`<button type="button" data-j="${j}" aria-pressed="${j===0}" aria-label="${esc(x[1])}"><img src="${x[0]}" alt=""></button>`).join('')}</div>`:''}</div>`
+   :`<div class="noshot">제품 화면 준비 중</div>`;
+ return `<section class="band"><div class="wrap"><div class="eyebrow">Product · ${p.code}</div><h1>${p.code} ${p.name}</h1><div class="full">${p.full}</div><p class="lead">${p.one}</p></div></section>
+ <section class="block"><div class="wrap pp-top">
+   <div class="over"><div class="eyebrow">Overview</div><h2>${p.name}, 이렇게 씁니다</h2>${p.over.map(t=>`<p>${t}</p>`).join('')}</div>
+   <ul class="facts-mini">${p.facts.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>
+ </div></section>
+ <section class="block alt" style="padding-top:64px"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Screens</div><h2>제품 화면</h2></div><p></p></div>${gal}</div></section>
+ <section class="block"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Features</div><h2>주요 기능</h2></div><p>${p.code} ${p.name}의 기능을 쓰임새별로 묶었습니다.</p></div>
+   <div class="fgroups">${p.groups.map(g=>`<div class="fgroup"><div class="fg-head"><span class="fg-k">${g[0]}</span></div><h3>${g[1]}</h3><p>${g[2]}</p>
+     <ul>${g[3].map(i=>`<li><b>${i[0]}</b><span>${i[1]}</span></li>`).join('')}</ul></div>`).join('')}</div></div></section>
+ ${p.learn?learnHtml(p.learn):""}
+ <section class="block"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">More</div><h2>함께 쓰는 제품</h2></div><p>인터링크 시스템은 서로 이어져 하나의 관제가 됩니다.</p></div>
+   <div class="others">${ORDER.filter(o=>o!==k).map(o=>`<a href="#${o}"><b>${P[o].code}</b>${P[o].name}</a>`).join('')}</div></div></section>`;
+}
+
+const pv=document.getElementById('product-view');
+function route(){
+ let h=(location.hash||'').slice(1);
+ if(h==='products-home'){ show('home'); document.getElementById('products-home').scrollIntoView(); return; }
+ if(!h) h='home';
+ show(h);
+}
+function show(h){
+ const isP=!!P[h], view=isP?'product':(h==='company'?'company':'home');
+ document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==view);
+ if(isP){ pv.innerHTML=productHtml(h); bindGallery(P[h]); }
+ document.querySelectorAll('#menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));
+ if(h!=='products-home') window.scrollTo(0,0);
+}
+function bindGallery(p){
+ pv.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{
+  const x=p.shots[+b.dataset.j]; const img=document.getElementById('g-img');
+  img.src=x[0]; img.alt=x[1]; document.getElementById('g-cap').textContent=x[1];
+  pv.querySelectorAll('.thumbs button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));
+ }));
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+
 </body>
 </html>
