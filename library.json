@@ -1,0 +1,122 @@
+[
+ {
+  "title": "AvasManager 사용 설명서",
+  "product": "AVAS",
+  "type": "manual",
+  "ver": "1.22.3",
+  "date": "2026-11-19",
+  "desc": "AI 영상 분석 서버의 카메라·경보·이력을 보고 설정하는 관제 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/AvasManager_1.22.3_manual.pdf",
+    "size": 2558456
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/AvasManager_1.22.3_manual.html",
+    "size": 4577692
+   }
+  ]
+ },
+ {
+  "title": "ItpManager 사용 설명서",
+  "product": "PCCS",
+  "type": "manual",
+  "ver": "2.3.1",
+  "date": "2026-11-27",
+  "desc": "인터컴 단말 상태 확인·통화·방송·비상벨 수신을 하는 관제 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/ItpManager_2.3.1_manual.pdf",
+    "size": 1861801
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/ItpManager_2.3.1_manual.html",
+    "size": 3026271
+   }
+  ]
+ },
+ {
+  "title": "ItpSetting 사용 설명서",
+  "product": "PCCS",
+  "type": "manual",
+  "ver": "2.1.0",
+  "date": "2026-11-22",
+  "desc": "인터컴 단말을 검색해 설정하고 펌웨어를 올리는 설치·점검용 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/ItpSetting_2.1.0_manual.pdf",
+    "size": 677824
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/ItpSetting_2.1.0_manual.html",
+    "size": 782921
+   }
+  ]
+ },
+ {
+  "title": "ItpEmerMonitor 사용 설명서",
+  "product": "PCCS",
+  "type": "manual",
+  "ver": "2.0.0",
+  "date": "2026-11-18",
+  "desc": "여러 서버의 비상벨을 큰 화면에 보여 주는 모니터 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/ItpEmerMonitor_2.0.0_manual.pdf",
+    "size": 637136
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/ItpEmerMonitor_2.0.0_manual.html",
+    "size": 683744
+   }
+  ]
+ },
+ {
+  "title": "SysRemoteManager 사용 설명서",
+  "product": "DMRS",
+  "type": "manual",
+  "ver": "1.31.0",
+  "date": "2026-12-02",
+  "desc": "현장 PC 의 상태를 보고 원격 제어·파일 전송·업데이트를 하는 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/SysRemoteManager_1.31.0_manual.pdf",
+    "size": 1428564
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/SysRemoteManager_1.31.0_manual.html",
+    "size": 2494495
+   }
+  ]
+ },
+ {
+  "title": "SysRelayClient 사용 설명서",
+  "product": "DMRS",
+  "type": "manual",
+  "ver": "1.5.0",
+  "date": "2026-12-02",
+  "desc": "설치 없이 실행해 인터넷으로 원격 지원을 받게 하는 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/SysRelayClient_1.5.0_manual.pdf",
+    "size": 256375
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/SysRelayClient_1.5.0_manual.html",
+    "size": 167786
+   }
+  ]
+ }
+]
