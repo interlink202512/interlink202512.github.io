@@ -481,6 +481,7 @@ footer .brand .word{font-size:16px}
     <div class="wrap">
       <div class="lib-bar">
         <div class="chips" id="lib-prod" role="group" aria-label="제품"></div>
+        <div class="chips" id="lib-type" role="group" aria-label="종류"></div>
         <input class="lib-search" id="lib-q" type="search" placeholder="자료 검색" aria-label="자료 검색">
       </div>
       <div class="lib-list" id="lib-list"></div>
@@ -817,16 +818,20 @@ let LIB=[
 ];
 const PRODS=[["all","전체"],["CMCS","CMCS"],["PCCS","PCCS"],["AVMS","AVMS"],["AVAS","AVAS"],["DMRS","DMRS"]];
 const TYPES={manual:"사용 설명서",leaflet:"리플릿",guide:"설치 안내",etc:"기타"};
-let libProd="all";
+let libProd="all", libType="all";
 function fmtSize(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 function renderLib(){
  const q=document.getElementById('lib-q').value.trim().toLowerCase();
  const box=document.getElementById('lib-prod');
  box.innerHTML=PRODS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===libProd}">${t}</button>`).join('');
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{libProd=b.dataset.k;renderLib()});
- const rows=LIB.filter(i=>(libProd==='all'||i.product===libProd)&&(!q||((i.title||'')+(i.desc||'')+(i.ver||'')).toLowerCase().includes(q)))
+ const tbox=document.getElementById('lib-type');
+ const tkeys=Object.keys(TYPES).filter(k=>LIB.some(i=>(i.type||'etc')===k));
+ tbox.innerHTML=tkeys.length>1?[['all','모든 종류'],...tkeys.map(k=>[k,TYPES[k]||'기타'])].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===libType}">${t}</button>`).join(''):'';
+ tbox.querySelectorAll('button').forEach(b=>b.onclick=()=>{libType=b.dataset.k;renderLib()});
+ const rows=LIB.filter(i=>(libType==='all'||(i.type||'etc')===libType)&&(libProd==='all'||i.product===libProd)&&(!q||((i.title||'')+(i.desc||'')+(i.ver||'')).toLowerCase().includes(q)))
   .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- document.getElementById('lib-list').innerHTML=rows.length?rows.map(i=>`<div class="lib-item"><span class="lib-tag">${i.product}</span>
+ document.getElementById('lib-list').innerHTML=rows.length?rows.map(i=>`<div class="lib-item"><span class="lib-tag">${i.product||'기타'}</span>
   <h3>${i.title}<small>${[TYPES[i.type],i.ver?'v'+i.ver:'',i.date].filter(Boolean).join(' · ')}</small></h3><p>${i.desc||''}</p>
   <div class="lib-dl">${i.files.map((f,j)=>`<a class="${j?'alt':''}" href="${f.url}" download>${f.label}<span>${fmtSize(f.size)}</span></a>`).join('')}</div></div>`).join(''):'<div class="lib-empty">해당하는 자료가 없습니다.</div>';
 }

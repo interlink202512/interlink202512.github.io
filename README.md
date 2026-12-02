@@ -1,2 +1,16 @@
-# interlink202512.github.io
-InterLink 소개 홈페이지
+# 자료실에 자료 올리는 법
+
+1. GitHub 저장소에서 `files` 폴더로 들어가 [Add file → Upload files]로 파일을 끌어다 놓고 [Commit changes]를 누릅니다.
+2. 1~2분 뒤 자료실 목록이 저절로 갱신됩니다. (`library.json` 은 직접 고치지 않습니다.)
+
+## 파일 이름·폴더 규칙 (영문·숫자·`_`·`-` 권장)
+
+- **제품**: `files` 아래 폴더 이름이 `CMCS`, `PCCS`, `AVMS`, `AVAS`, `DMRS` 중 하나면 그 제품. 폴더가 아니면 파일 이름이 `Itp…`(PCCS), `Avas…`(AVAS), `Avms…`(AVMS), `Cmcs…`(CMCS), `Sys…`(DMRS)로 시작하면 자동으로 알아봅니다. 둘 다 아니면 "기타".
+- **종류**: 폴더 이름이 `manual`·`leaflet`·`guide` 이거나, 파일 이름에 manual·설명서 / leaflet·리플릿·소개서 / guide·설치 가 들어 있으면 그 종류. 아니면 "기타".
+- **버전**: 파일 이름에 `_1.2.3` 처럼 점으로 나눈 숫자가 있으면 버전. 없으면 버전 없이 나옵니다.
+- **제목**: 파일 이름에서 버전과 종류 낱말을 뺀 것(한글 파일 이름은 그대로).
+- **같은 이름의 PDF·HTML 등**은 한 줄에 버튼 여러 개로 묶입니다.
+- **설명 한 줄**(선택): 같은 이름의 `.txt` 파일을 함께 올립니다. 예) `ItpManager_2.3.1_manual.pdf` + `ItpManager_2.3.1_manual.txt`
+- 날짜는 올린 날짜, 크기는 자동입니다.
+- 지울 때는 파일을 삭제하면 목록에서도 빠집니다.
+- 100MB 가 넘는 파일은 저장소에 올릴 수 없습니다(Releases 를 쓰고 `library.json` 에 직접 한 줄 추가).
