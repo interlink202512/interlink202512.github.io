@@ -50,7 +50,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:col
 .menu a:hover{color:var(--ink);background:var(--navy-2)}
 .menu a[aria-current="page"]{color:#fff;background:var(--navy-2)}
 .menu .sep{width:1px;background:var(--line);margin:10px 6px}
-@media (max-width:900px){.nav{flex-wrap:wrap;gap:0;padding-block:8px}.menu{margin:4px 0 0;width:100%}}
+@media (max-width:900px){.nav{flex-wrap:wrap;gap:0;padding-block:8px}.menu{margin:4px 0 0;width:100%;flex-wrap:wrap;overflow-x:visible}.menu a{padding:7px 10px}}
+@media (max-width:600px){.menu{gap:0}.menu a{font-size:13px;padding:6px 7px}}
 
 /* 공통 페이지 머리 띠 */
 .band{background:radial-gradient(900px 380px at 88% 0%,#1b3a7a66,transparent 60%),linear-gradient(180deg,var(--navy-0),var(--navy-1));color:var(--ink)}
@@ -112,7 +113,9 @@ section.alt{background:var(--paper-2)}
 
 /* 연결도 */
 .flow{overflow-x:auto;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:28px}
-.flow svg{min-width:760px;width:100%;height:auto;display:block}
+.flow svg{width:100%;height:auto;display:block}
+.flow .flow-m{display:none}
+@media (max-width:700px){.flow{padding:16px;overflow-x:visible}.flow .flow-d{display:none}.flow .flow-m{display:block;max-width:420px;margin:0 auto}}
 .flow text{font-family:var(--f-body)}
 .fl-box{fill:var(--paper);stroke:var(--card-line)}
 .fl-hub{fill:#0c1636;stroke:var(--blue)}
@@ -196,7 +199,8 @@ section.alt{background:var(--paper-2)}
 .fgroup li span{color:var(--paper-ink-2);font-size:14px}
 @media (max-width:860px){.fgroups{grid-template-columns:1fr}.fgroup{padding:22px}}
 .progtbl{overflow-x:auto;border:1px solid var(--card-line);border-radius:12px;background:var(--card)}
-.progtbl table{width:100%;border-collapse:collapse;min-width:560px}
+.progtbl table{width:100%;border-collapse:collapse}
+@media (max-width:620px){.progtbl td:first-child,.progtbl td:nth-child(2){white-space:normal}.progtbl th,.progtbl td{padding:12px 12px}}
 .progtbl th,.progtbl td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--card-line);font-size:15px;vertical-align:top}
 .progtbl tr:last-child td{border-bottom:0}
 .progtbl th{font-size:13px;color:var(--paper-ink-2);font-weight:500;background:var(--paper-2)}
@@ -346,7 +350,21 @@ footer .brand .word{font-size:16px}
         <p>각 시스템의 이벤트는 CMCS 로 모이고, 운영자가 화면에서 만든 규칙에 따라 영상 팝업·방송·출력으로 이어집니다. 일어난 위치는 도면과 3D 조감도에 바로 표시됩니다.</p>
       </div>
       <div class="flow" role="img" aria-label="PCCS, AVAS, AVMS, 외부 센서의 이벤트가 CMCS 로 모여 규칙에 따라 도면 표시, 영상 팝업, 방송·출력으로 이어지고 DMRS 가 모든 장비를 감시하는 구성도">
-        <svg viewBox="0 0 960 360">
+        <svg class="flow-m" viewBox="0 0 340 690" aria-hidden="true">
+          <rect class="fl-box" x="10" y="10" width="320" height="54" rx="10"/><text class="fl-t" x="26" y="33">PCCS · 인터컴</text><text class="fl-s" x="26" y="52">비상벨 · 호출 · 통화</text>
+          <rect class="fl-box" x="10" y="74" width="320" height="54" rx="10"/><text class="fl-t" x="26" y="97">AVAS · AI 분석</text><text class="fl-s" x="26" y="116">쓰러짐 · 폭행 · 금지구역</text>
+          <rect class="fl-box" x="10" y="138" width="320" height="54" rx="10"/><text class="fl-t" x="26" y="161">AVMS · 영상</text><text class="fl-s" x="26" y="180">카메라 이벤트 · 녹화</text>
+          <rect class="fl-box" x="10" y="202" width="320" height="54" rx="10"/><text class="fl-t" x="26" y="225">센서 · 외부 장치</text><text class="fl-s" x="26" y="244">ONVIF · Modbus · 어댑터</text>
+          <path class="fl-line" d="M170 262 V294 M163 286 L170 295 L177 286"/>
+          <rect class="fl-hub" x="10" y="300" width="320" height="120" rx="14"/>
+          <text class="fl-ht" x="28" y="334">CMCS</text><text class="fl-hs" x="28" y="358">통합 관제 · 규칙 엔진</text><text class="fl-hs" x="28" y="380">그리고 · 또는 · 차례 · 시간 안</text><text class="fl-hs" x="28" y="402">위치 · 도면 · 3D</text>
+          <path class="fl-line" d="M170 426 V458 M163 450 L170 459 L177 450"/>
+          <rect class="fl-out" x="10" y="464" width="320" height="54" rx="10"/><text class="fl-t" x="26" y="487">도면 · 조감도 표시</text><text class="fl-s" x="26" y="506">어디서 일어났는지 즉시</text>
+          <rect class="fl-out" x="10" y="528" width="320" height="54" rx="10"/><text class="fl-t" x="26" y="551">영상 팝업 · 녹화</text><text class="fl-s" x="26" y="570">해당 카메라 자동 표시</text>
+          <rect class="fl-out" x="10" y="592" width="320" height="54" rx="10"/><text class="fl-t" x="26" y="615">방송 · 출력 연동</text><text class="fl-s" x="26" y="634">비상 안내 · 접점 출력</text>
+          <text class="fl-s" x="170" y="664" text-anchor="middle">DMRS — 모든 장비의 상태 감시</text><text class="fl-s" x="170" y="682" text-anchor="middle">원격 유지보수</text>
+        </svg>
+        <svg class="flow-d" viewBox="0 0 960 360">
           <rect class="fl-box" x="10" y="20" width="220" height="62" rx="10"/><text class="fl-t" x="28" y="47">PCCS · 인터컴</text><text class="fl-s" x="28" y="68">비상벨 · 호출 · 통화</text>
           <rect class="fl-box" x="10" y="102" width="220" height="62" rx="10"/><text class="fl-t" x="28" y="129">AVAS · AI 분석</text><text class="fl-s" x="28" y="150">쓰러짐 · 폭행 · 금지구역</text>
           <rect class="fl-box" x="10" y="184" width="220" height="62" rx="10"/><text class="fl-t" x="28" y="211">AVMS · 영상</text><text class="fl-s" x="28" y="232">카메라 이벤트 · 녹화</text>
