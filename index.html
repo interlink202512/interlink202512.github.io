@@ -34,8 +34,9 @@ p{margin:0}
 
 /* 로고 */
 .logo-mark{display:block}
-.word{font-family:var(--f-mark);font-weight:700;letter-spacing:.03em;color:#fff;line-height:1}
-.word b{color:var(--blue);font-weight:700}
+.word{font-family:var(--f-mark);font-style:italic;font-weight:800;letter-spacing:.03em;color:#fff;line-height:1}
+.word i{font-size:1.22em}
+.word b{color:var(--blue);font-weight:800}
 
 /* 머리 */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy-0)}
@@ -271,22 +272,21 @@ footer .brand .word{font-size:16px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#3f8ef0"/></linearGradient>
-    <linearGradient id="lg3" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="130" y2="0"><stop offset="0" stop-color="#3f8ef0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-    <linearGradient id="lg4" gradientUnits="userSpaceOnUse" x1="335" y1="110" x2="240" y2="215"><stop offset="0" stop-color="#b9d6ff"/><stop offset="1" stop-color="#3f8ef0"/></linearGradient>
-    <symbol id="mark" viewBox="0 0 375 236">
-      <g fill="none" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
-        <path stroke="#ffffff" d="M148 20 L58 124 Q50 140 72 140 L128 140"/>
-        <path stroke="url(#lg2)" d="M133 125 L211 41 Q219 33 233 33 L353 33"/>
-        <path stroke="url(#lg3)" d="M18 190 L186 190 Q199 190 207 179 L268 93"/>
-        <path stroke="url(#lg4)" d="M335 110 L240 215"/>
+    <linearGradient id="lg1" gradientUnits="userSpaceOnUse" x1="233" y1="35" x2="200" y2="240"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9d6ff"/></linearGradient>
+    <linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="482" y1="52" x2="201" y2="204"><stop offset="0" stop-color="#3f8ef0"/><stop offset="1" stop-color="#b9d6ff"/></linearGradient>
+    <linearGradient id="lg3" gradientUnits="userSpaceOnUse" x1="35" y1="305" x2="400" y2="119"><stop offset="0" stop-color="#3f8ef0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="lg4" gradientUnits="userSpaceOnUse" x1="470" y1="164" x2="330" y2="326"><stop offset="0" stop-color="#b9d6ff"/><stop offset="1" stop-color="#3f8ef0"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 518 362">
+      <g fill="none" stroke-width="43" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="url(#lg1)" d="M233 35 L227 38 L221 43 L218 49 L216 55 L213 61 L209 67 L204 73 L199 79 L195 85 L190 91 L186 97 L181 103 L176 109 L171 115 L167 121 L162 127 L157 133 L153 139 L148 145 L143 151 L138 157 L134 163 L129 169 L125 175 L120 181 L116 187 L113 193 L111 199 L109 205 L107 211 L106 217 L104 223 L107 229 L110 235 L116 239 L122 241 L128 242 L134 243 L140 243 L146 243 L152 243 L158 243 L164 243 L170 243 L176 243 L182 243 L188 242 L194 241 L199 239"/>
+        <path stroke="url(#lg2)" d="M482 52 L476 52 L470 50 L464 50 L458 50 L452 50 L446 50 L440 50 L434 50 L428 50 L422 50 L416 50 L410 50 L404 50 L398 50 L392 50 L386 50 L380 50 L374 50 L368 50 L362 50 L356 51 L350 51 L344 53 L338 55 L332 58 L326 63 L321 68 L316 74 L311 80 L306 86 L301 92 L297 98 L292 104 L287 110 L282 116 L278 122 L273 128 L268 134 L263 140 L258 146 L254 152 L249 158 L244 164 L239 170 L234 176 L230 182 L225 188 L220 194 L214 200 L208 202 L202 204 L201 204"/>
+        <path stroke="url(#lg3)" d="M39 305 L45 305 L51 305 L57 305 L63 305 L69 305 L75 305 L81 305 L87 305 L93 305 L99 305 L105 305 L111 305 L117 305 L123 305 L129 305 L135 305 L141 305 L147 305 L153 305 L159 305 L165 305 L171 305 L177 305 L183 305 L189 305 L195 305 L201 305 L207 305 L213 305 L219 305 L225 304 L231 303 L237 301 L243 299 L249 295 L255 289 L260 284 L266 278 L271 272 L276 266 L281 260 L286 254 L290 248 L295 242 L300 236 L305 230 L310 224 L315 218 L320 212 L325 206 L330 200 L334 194 L339 188 L344 182 L349 176 L354 170 L359 164 L364 158 L369 152 L374 146 L379 140 L384 134 L389 128 L394 122 L400 119 L400 119"/>
+        <path stroke="url(#lg4)" d="M334 322 L339 317 L345 312 L351 308 L356 302 L362 296 L366 290 L371 284 L376 278 L381 272 L386 266 L391 260 L396 254 L400 248 L405 242 L410 236 L415 230 L420 224 L425 218 L430 212 L435 206 L440 200 L445 194 L450 188 L455 182 L460 176 L464 170 L470 164 L470 164"/>
       </g>
-      <circle cx="148" cy="20" r="18" fill="#ffffff"/>
-      <circle cx="353" cy="33" r="18" fill="#3f8ef0"/>
-      <circle cx="18" cy="190" r="18" fill="#3f8ef0"/>
-      <circle cx="268" cy="93" r="18" fill="#eaf2ff"/>
-      <circle cx="335" cy="110" r="18" fill="#b9d6ff"/>
-      <circle cx="240" cy="215" r="18" fill="#3f8ef0"/>
+      <circle cx="233" cy="35" r="31" fill="#ffffff"/>
+      <circle cx="482" cy="52" r="31" fill="#3f8ef0"/>
+      <circle cx="35" cy="305" r="31" fill="#3f8ef0"/>
+      <circle cx="330" cy="326" r="31" fill="#3f8ef0"/>
     </symbol>
   </defs>
 </svg>
@@ -294,8 +294,8 @@ footer .brand .word{font-size:16px}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="INTERLINK 처음으로">
-      <svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg>
-      <span class="word">INTER<b>LINK</b></span>
+      <svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="word"><i>I</i>NTER<b><i>L</i>INK</b></span>
     </a>
     <ul class="menu" id="menu">
       <li><a href="#company">회사 소개</a></li>
@@ -329,7 +329,7 @@ footer .brand .word{font-size:16px}
       </div>
       <div class="hero-mark">
         <div class="ring spin" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
-        <svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg>
+        <svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg>
         <a class="sysdot" href="#cmcs" style="left:50%;top:2%">CMCS</a>
         <a class="sysdot" href="#avas" style="left:96%;top:36%">AVAS</a>
         <a class="sysdot" href="#avms" style="left:80%;top:92%">AVMS</a>
@@ -424,8 +424,8 @@ footer .brand .word{font-size:16px}
   <section class="block">
     <div class="wrap vision">
       <div class="logo-big">
-        <svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg>
-        <span class="word">INTER<b>LINK</b></span>
+        <svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="word"><i>I</i>NTER<b><i>L</i>INK</b></span>
         <span class="tg">CONNECTING NETWORK<br>A BETTER TOMORROW</span>
       </div>
       <div>
@@ -526,7 +526,7 @@ footer .brand .word{font-size:16px}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#home" aria-label="INTERLINK 처음으로"><svg class="logo-mark" viewBox="0 0 375 236" aria-hidden="true"><use href="#mark"/></svg><span class="word">INTER<b>LINK</b></span></a>
+    <a class="brand" href="#home" aria-label="INTERLINK 처음으로"><svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg><span class="word"><i>I</i>NTER<b><i>L</i>INK</b></span></a>
     <span class="addr">(주)인터링크 · (14786) 경기도 부천시 소사구 부광로 228, 525호 (더플랫폼R)</span>
     <span>© 2026 INTERLINK Co., Ltd. All rights reserved.</span>
   </div>
