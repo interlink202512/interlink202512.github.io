@@ -1,121 +1,136 @@
 [
  {
-  "title": "SysRemoteManager 사용 설명서",
-  "product": "DMRS",
-  "type": "manual",
-  "ver": "1.31.0",
-  "date": "2026-12-02",
-  "desc": "현장 PC 의 상태를 보고 원격 제어·파일 전송·업데이트를 하는 프로그램",
-  "files": [
-   {
-    "label": "PDF",
-    "url": "files/manual/SysRemoteManager_1.31.0_manual.pdf",
-    "size": 1428564
-   },
-   {
-    "label": "HTML",
-    "url": "files/manual/SysRemoteManager_1.31.0_manual.html",
-    "size": 2494495
-   }
-  ]
- },
- {
-  "title": "SysRelayClient 사용 설명서",
-  "product": "DMRS",
-  "type": "manual",
-  "ver": "1.5.0",
-  "date": "2026-12-02",
-  "desc": "설치 없이 실행해 인터넷으로 원격 지원을 받게 하는 프로그램",
-  "files": [
-   {
-    "label": "PDF",
-    "url": "files/manual/SysRelayClient_1.5.0_manual.pdf",
-    "size": 256375
-   },
-   {
-    "label": "HTML",
-    "url": "files/manual/SysRelayClient_1.5.0_manual.html",
-    "size": 167786
-   }
-  ]
- },
- {
-  "title": "ItpManager 사용 설명서",
+  "title": "ITP 제품 설명서 (세로)",
   "product": "PCCS",
-  "type": "manual",
-  "ver": "2.3.1",
-  "date": "2026-11-27",
-  "desc": "인터컴 단말 상태 확인·통화·방송·비상벨 수신을 하는 관제 프로그램",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-04",
+  "desc": "",
   "files": [
    {
     "label": "PDF",
-    "url": "files/manual/ItpManager_2.3.1_manual.pdf",
-    "size": 1861801
-   },
-   {
-    "label": "HTML",
-    "url": "files/manual/ItpManager_2.3.1_manual.html",
-    "size": 3026271
+    "url": "files/leaflet/ITP%20%EC%A0%9C%ED%92%88%20%EC%84%A4%EB%AA%85%EC%84%9C%20%28%EC%84%B8%EB%A1%9C%29.pdf",
+    "size": 3572737
    }
   ]
  },
  {
-  "title": "ItpSetting 사용 설명서",
+  "title": "ITP 데이터시트",
   "product": "PCCS",
-  "type": "manual",
-  "ver": "2.1.0",
-  "date": "2026-11-22",
-  "desc": "인터컴 단말을 검색해 설정하고 펌웨어를 올리는 설치·점검용 프로그램",
+  "type": "etc",
+  "ver": "",
+  "date": "2026-12-04",
+  "desc": "",
   "files": [
    {
     "label": "PDF",
-    "url": "files/manual/ItpSetting_2.1.0_manual.pdf",
-    "size": 677824
-   },
-   {
-    "label": "HTML",
-    "url": "files/manual/ItpSetting_2.1.0_manual.html",
-    "size": 782921
+    "url": "files/datasheet/ITP%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%8B%9C%ED%8A%B8.pdf",
+    "size": 1600104
    }
   ]
  },
  {
-  "title": "AvasManager 사용 설명서",
+  "title": "ITP 제품 설명서 (가로)",
+  "product": "PCCS",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-03",
+  "desc": "",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/leaflet/ITP%20%EC%A0%9C%ED%92%88%20%EC%84%A4%EB%AA%85%EC%84%9C%20%28%EA%B0%80%EB%A1%9C%29.pdf",
+    "size": 3179354
+   }
+  ]
+ },
+ {
+  "title": "DMRS 원격 관리 제품 소개서 (세로)",
+  "product": "DMRS",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-03",
+  "desc": "",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/leaflet/DMRS%20%EC%9B%90%EA%B2%A9%20%EA%B4%80%EB%A6%AC%20%EC%A0%9C%ED%92%88%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EC%84%B8%EB%A1%9C%29.pdf",
+    "size": 3531105
+   }
+  ]
+ },
+ {
+  "title": "DMRS 원격 관리 제품 소개서 (가로)",
+  "product": "DMRS",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-03",
+  "desc": "",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/leaflet/DMRS%20%EC%9B%90%EA%B2%A9%20%EA%B4%80%EB%A6%AC%20%EC%A0%9C%ED%92%88%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EA%B0%80%EB%A1%9C%29.pdf",
+    "size": 3355850
+   }
+  ]
+ },
+ {
+  "title": "AVAS 현장 학습 소개서 (세로)",
   "product": "AVAS",
-  "type": "manual",
-  "ver": "1.22.3",
-  "date": "2026-11-19",
-  "desc": "AI 영상 분석 서버의 카메라·경보·이력을 보고 설정하는 관제 프로그램",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-03",
+  "desc": "",
   "files": [
    {
     "label": "PDF",
-    "url": "files/manual/AvasManager_1.22.3_manual.pdf",
-    "size": 2558456
-   },
-   {
-    "label": "HTML",
-    "url": "files/manual/AvasManager_1.22.3_manual.html",
-    "size": 4577692
+    "url": "files/leaflet/AVAS%20%ED%98%84%EC%9E%A5%20%ED%95%99%EC%8A%B5%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EC%84%B8%EB%A1%9C%29.pdf",
+    "size": 19598839
    }
   ]
  },
  {
-  "title": "ItpEmerMonitor 사용 설명서",
-  "product": "PCCS",
-  "type": "manual",
-  "ver": "2.0.0",
-  "date": "2026-11-18",
-  "desc": "여러 서버의 비상벨을 큰 화면에 보여 주는 모니터 프로그램",
+  "title": "AVAS 현장 학습 소개서 (가로)",
+  "product": "AVAS",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-03",
+  "desc": "",
   "files": [
    {
     "label": "PDF",
-    "url": "files/manual/ItpEmerMonitor_2.0.0_manual.pdf",
-    "size": 637136
-   },
+    "url": "files/leaflet/AVAS%20%ED%98%84%EC%9E%A5%20%ED%95%99%EC%8A%B5%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EA%B0%80%EB%A1%9C%29.pdf",
+    "size": 19957635
+   }
+  ]
+ },
+ {
+  "title": "AVAS 제품 소개서 (세로)",
+  "product": "AVAS",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-03",
+  "desc": "",
+  "files": [
    {
-    "label": "HTML",
-    "url": "files/manual/ItpEmerMonitor_2.0.0_manual.html",
-    "size": 683744
+    "label": "PDF",
+    "url": "files/leaflet/AVAS%20%EC%A0%9C%ED%92%88%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EC%84%B8%EB%A1%9C%29.pdf",
+    "size": 3731558
+   }
+  ]
+ },
+ {
+  "title": "AVAS 제품 소개서 (가로)",
+  "product": "AVAS",
+  "type": "leaflet",
+  "ver": "",
+  "date": "2026-12-03",
+  "desc": "",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/leaflet/AVAS%20%EC%A0%9C%ED%92%88%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EA%B0%80%EB%A1%9C%29.pdf",
+    "size": 3670954
    }
   ]
  }
