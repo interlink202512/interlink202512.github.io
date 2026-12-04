@@ -240,6 +240,20 @@ section.alt{background:var(--paper-2)}
 .lib-dl a:hover{background:#2f7ce0}
 .lib-dl a span{font-weight:500;font-size:11px;opacity:.85}
 .lib-dl a.alt{background:transparent;border:1px solid var(--blue);color:var(--blue)}
+.lib-adm{font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid var(--card-line);background:transparent;color:var(--paper-ink-2);cursor:pointer}
+.lib-adm:hover{color:var(--paper-ink)}
+.lib-dl a.lock::before{content:"🔒";font-size:11px;margin-bottom:2px}
+.lm-bg{position:fixed;inset:0;background:rgba(5,10,20,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.lm-bg.on{display:flex}
+.lm{background:var(--card);color:var(--paper-ink);border:1px solid var(--card-line);border-radius:14px;padding:26px;width:min(420px,100%);display:grid;gap:12px}
+.lm h3{font-size:18px}
+.lm label{font-size:13px;color:var(--paper-ink-2);display:grid;gap:5px}
+.lm input{font:inherit;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid var(--card-line);background:var(--paper);color:var(--paper-ink)}
+.lm .err{color:#e5484d;font-size:13px;min-height:18px}
+.lm .row{display:flex;gap:8px;justify-content:flex-end}
+.lm button{font:inherit;font-size:14px;font-weight:700;padding:9px 18px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.lm button.alt{background:transparent;color:var(--blue)}
+.lm button:disabled{opacity:.5;cursor:default}
 .lib-empty{padding:40px;text-align:center;color:var(--paper-ink-2)}
 @media (max-width:760px){.lib-item{grid-template-columns:auto 1fr}.lib-dl{grid-column:1/-1;grid-row:auto}.lib-item p{grid-column:1/-1}.lib-search{margin-left:0;width:100%}}
 footer{background:var(--navy-0);color:var(--ink-3);font-size:13px;border-top:1px solid var(--line)}
@@ -498,7 +512,7 @@ footer .brand .word{font-size:16px}
       <div class="lib-bar">
         <div class="chips" id="lib-prod" role="group" aria-label="제품"></div>
         <div class="chips" id="lib-type" role="group" aria-label="종류"></div>
-        <input class="lib-search" id="lib-q" type="search" placeholder="자료 검색" aria-label="자료 검색">
+        <input class="lib-search" id="lib-q" type="search" placeholder="자료 검색" aria-label="자료 검색"><button class="lib-adm" id="lib-adm" type="button">관리</button>
       </div>
       <div class="lib-list" id="lib-list"></div>
     </div>
@@ -518,6 +532,9 @@ footer .brand .word{font-size:16px}
   </div>
 </footer>
 
+<div class="lm-bg" id="libModal"><form class="lm" id="lmPw"><h3>비밀번호 입력</h3><label>비밀번호<input id="lmPwIn" type="password" autocomplete="current-password"></label><div class="err" id="lmPwErr"></div><div class="row"><button type="button" class="alt" id="lmPwNo">취소</button><button type="submit" id="lmPwOk">받기</button></div></form>
+<form class="lm" id="lmAdm" style="display:none"><h3>기본 비밀번호 변경</h3><label>GitHub 토큰<input id="lmTok" type="password" autocomplete="off"></label><label>현재 비밀번호<input id="lmOld" type="password" autocomplete="off"></label><label>새 비밀번호<input id="lmNew" type="password" autocomplete="new-password"></label><div class="err" id="lmAdmErr"></div><div class="row"><button type="button" class="alt" id="lmAdmNo">닫기</button><button type="submit" id="lmAdmOk">변경</button></div></form></div>
+<script src="js/sealedbox.js"></script>
 <script>
 const P={
 cmcs:{code:"CMCS",name:"통합 관제",full:"Central Monitoring and Control System",
@@ -849,7 +866,7 @@ function renderLib(){
   .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  document.getElementById('lib-list').innerHTML=rows.length?rows.map(i=>`<div class="lib-item"><span class="lib-tag">${i.product||'기타'}</span>
   <h3>${i.title}<small>${[TYPES[i.type],i.ver?'v'+i.ver:'',i.date].filter(Boolean).join(' · ')}</small></h3><p>${i.desc||''}</p>
-  <div class="lib-dl">${i.files.map((f,j)=>`<a class="${j?'alt':''}" href="${f.url}" download>${f.label}<span>${fmtSize(f.size)}</span></a>`).join('')}</div></div>`).join(''):'<div class="lib-empty">해당하는 자료가 없습니다.</div>';
+  <div class="lib-dl">${i.files.map((f,j)=>f.enc?`<a class="${j?'alt ':''}lock" href="#" data-enc="${f.url}" data-name="${f.name}">${f.label}<span>${fmtSize(f.size)}</span></a>`:`<a class="${j?'alt':''}" href="${f.url}" download>${f.label}<span>${fmtSize(f.size)}</span></a>`).join('')}</div></div>`).join(''):'<div class="lib-empty">해당하는 자료가 없습니다.</div>';
 }
 document.getElementById('lib-q').addEventListener('input',renderLib);
 fetch('library.json').then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d)){LIB=d;renderLib()}}).catch(()=>{});
@@ -878,6 +895,57 @@ function bindGallery(p){
 }
 window.addEventListener('hashchange',route);
 route();
+
+/* ---- 암호화 자료 받기 · 기본 비밀번호 변경 ---- */
+const REPO='interlink202512/interlink202512.github.io';
+let LIBPW='';
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder();
+async function aesKey(pw,salt){const m=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);}
+async function decryptBlob(buf,pw){const u=new Uint8Array(buf);if(u.length<48||String.fromCharCode(...u.slice(0,4))!=='ILE1')throw new Error('format');const k=await aesKey(pw,u.slice(4,20));return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(20,32)},k,u.slice(32));}
+function saveBlob(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);}
+function openModal(which){$('libModal').classList.add('on');$('lmPw').style.display=which==='pw'?'':'none';$('lmAdm').style.display=which==='adm'?'':'none';}
+function closeModal(){$('libModal').classList.remove('on');$('lmPwIn').value='';$('lmOld').value='';$('lmNew').value='';$('lmTok').value='';}
+async function fetchEnc(url){const r=await fetch(url);if(!r.ok)throw new Error('http');return r.arrayBuffer();}
+let pend=null;
+async function downloadEnc(url,name){
+ pend={url,name};
+ if(LIBPW){try{const b=await fetchEnc(url);saveBlob(await decryptBlob(b,LIBPW),name);return}catch(e){if(e.message==='http'){alert('파일을 받지 못했습니다.');return}}}
+ $('lmPwErr').textContent='';openModal('pw');$('lmPwIn').focus();
+}
+$('lmPw').addEventListener('submit',async e=>{e.preventDefault();const pw=$('lmPwIn').value;if(!pw||!pend)return;const ok=$('lmPwOk');ok.disabled=true;$('lmPwErr').textContent='';
+ try{const b=await fetchEnc(pend.url);saveBlob(await decryptBlob(b,pw),pend.name);LIBPW=pw;closeModal()}
+ catch(x){$('lmPwErr').textContent=x.message==='http'?'파일을 받지 못했습니다.':'비밀번호가 맞지 않습니다.'}
+ ok.disabled=false});
+$('lmPwNo').onclick=closeModal;$('lmAdmNo').onclick=closeModal;
+$('libModal').addEventListener('click',e=>{if(e.target.id==='libModal')closeModal()});
+$('lib-list').addEventListener('click',e=>{const a=e.target.closest('a[data-enc]');if(!a)return;e.preventDefault();downloadEnc(a.dataset.enc,a.dataset.name)});
+$('lib-adm').onclick=()=>{$('lmAdmErr').textContent='';openModal('adm');$('lmTok').focus()};
+const b64=u=>btoa(String.fromCharCode(...u));
+async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+REPO+path,{...opt,headers:{'Authorization':'Bearer '+$('lmTok').dataset.v,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.headers||{})}});if(!r.ok){const t=await r.text();const er=new Error('gh'+r.status);er.status=r.status;er.body=t;throw er}return r.status===204?null:r.json()}
+$('lmAdm').addEventListener('submit',async e=>{e.preventDefault();const tok=$('lmTok').value.trim(),oldp=$('lmOld').value,newp=$('lmNew').value,err=$('lmAdmErr'),ok=$('lmAdmOk');
+ if(!tok||!oldp||!newp){err.textContent='세 칸을 모두 입력하세요.';return}
+ if(newp===oldp){err.textContent='새 비밀번호가 현재와 같습니다.';return}
+ $('lmTok').dataset.v=tok;ok.disabled=true;err.style.color='';
+ try{
+  const first=(LIB.flatMap(i=>i.files).find(f=>f.enc));
+  if(first){err.textContent='현재 비밀번호 확인 중…';try{await decryptBlob(await fetchEnc(first.url),oldp)}catch(x){err.textContent='현재 비밀번호가 맞지 않습니다.';ok.disabled=false;return}}
+  err.textContent='비밀번호를 바꾸는 중…';
+  const k=await gh('/actions/secrets/public-key');
+  const pk=Uint8Array.from(atob(k.key),c=>c.charCodeAt(0));
+  const put=async(n,v)=>gh('/actions/secrets/'+n,{method:'PUT',body:JSON.stringify({encrypted_value:b64(window.sealedBox(enc.encode(v),pk)),key_id:k.key_id})});
+  await put('OLD_PASSWORD',oldp);await put('PASSWORD',newp);
+  const t0=Date.now()-5000;
+  await gh('/actions/workflows/rekey.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+  err.textContent='자료를 새 비밀번호로 바꾸는 중입니다. 잠시 기다려 주세요…';
+  let done=null;
+  for(let i=0;i<60&&!done;i++){await new Promise(r=>setTimeout(r,5000));const rs=await gh('/actions/workflows/rekey.yml/runs?per_page=5');const run=(rs.workflow_runs||[]).find(r=>Date.parse(r.created_at)>=t0);if(run&&run.status==='completed')done=run}
+  if(!done){err.textContent='변경 요청은 보냈습니다. GitHub Actions 에서 진행 상태를 확인하세요.';ok.disabled=false;return}
+  if(done.conclusion!=='success'){err.textContent='자료 교체가 실패했습니다. GitHub Actions 기록을 확인하세요.';ok.disabled=false;return}
+  try{await gh('/actions/secrets/OLD_PASSWORD',{method:'DELETE'})}catch(_){}
+  LIBPW='';err.textContent='기본 비밀번호를 바꿨습니다.';err.style.color='#2fa968';
+ }catch(x){err.textContent=x.status===401?'토큰이 올바르지 않습니다.':x.status===403||x.status===404?'토큰 권한이 부족합니다.':'변경하지 못했습니다.'}
+ ok.disabled=false});
 </script>
 
 </body>

@@ -65,6 +65,8 @@ for dp, dn, fn in os.walk(FILES):
         base, ext = os.path.splitext(f)
         if f.startswith(".") or ext.lower() in SKIP_EXT:
             continue
+        if ext.lower() == ".enc":  # 암호화된 자료: x.pdf.enc → 이름은 x, 종류는 PDF
+            base = os.path.splitext(base)[0]
         groups.setdefault((dp, base), []).append(f)
 
 items = []
@@ -75,12 +77,19 @@ for (dp, base), fl in groups.items():
     ver = m.group(1) if m else ""
     typ = type_of(parts, base)
     order = {".pdf": 0, ".html": 1, ".htm": 1}
-    fl.sort(key=lambda x: (order.get(os.path.splitext(x)[1].lower(), 9), x))
+    def inner(x):
+        return x[:-4] if x.lower().endswith(".enc") else x
+    fl.sort(key=lambda x: (order.get(os.path.splitext(inner(x))[1].lower(), 9), x))
     files, date = [], ""
     for f in fl:
         p = os.path.join(dp, f)
         url = "/".join(["files"] + [quote(x) for x in parts] + [quote(f)])
-        files.append({"label": os.path.splitext(f)[1][1:].upper() or "FILE", "url": url, "size": os.path.getsize(p)})
+        enc = f.lower().endswith(".enc")
+        ent = {"label": os.path.splitext(inner(f))[1][1:].upper() or "FILE", "url": url, "size": os.path.getsize(p) - (32 if enc else 0)}
+        if enc:
+            ent["enc"] = True
+            ent["name"] = inner(f)
+        files.append(ent)
         d = git_date(p)
         date = max(date, d)
     desc = ""
