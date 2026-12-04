@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # 자료 파일 암호화 도구 (GitHub Actions 가 실행). 사용법:
 #   python3 tools/crypt_files.py new  파일...        새로 올라온 파일을 기본 비밀번호(PASSWORD)로 암호화
+#   python3 tools/crypt_files.py all                 files 안의 암호화되지 않은 파일을 모두 PASSWORD 로 암호화
 #   python3 tools/crypt_files.py rekey               OLD_PASSWORD 로 암호화된 파일을 PASSWORD 로 다시 암호화
 # 형식: "ILE1" + salt(16) + iv(12) + AES-256-GCM(암호문+태그). 키 = PBKDF2-SHA256(비밀번호, salt, 200000).
 import os, sys
@@ -56,6 +57,14 @@ def cmd_new(paths):
     print("암호화 %d건" % n)
 
 
+def cmd_all():
+    paths = []
+    for dp, dn, fn in os.walk(FILES):
+        for f in sorted(fn):
+            paths.append(os.path.join(dp, f))
+    cmd_new(paths)
+
+
 def cmd_rekey():
     old, new = need("OLD_PASSWORD"), need("PASSWORD")
     ok = skip = 0
@@ -79,6 +88,8 @@ def cmd_rekey():
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "new":
         cmd_new(sys.argv[2:])
+    elif len(sys.argv) == 2 and sys.argv[1] == "all":
+        cmd_all()
     elif len(sys.argv) == 2 and sys.argv[1] == "rekey":
         cmd_rekey()
     else:
