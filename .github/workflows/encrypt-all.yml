@@ -1,0 +1,23 @@
+name: 올라온 자료 모두 암호화
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  encrypt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: files 안의 일반 파일을 모두 암호화
+        env:
+          PASSWORD: ${{ secrets.PASSWORD }}
+        run: |
+          pip install cryptography
+          python3 tools/crypt_files.py all
+      - run: python3 tools/build_library.py
+      - run: |
+          git config user.name "library-bot"
+          git config user.email "library-bot@users.noreply.github.com"
+          git add -A library.json
+          if [ -d files ]; then git add -A files; fi
+          git diff --cached --quiet || (git commit -m "자료 암호화" && git push)
