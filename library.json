@@ -246,40 +246,6 @@
   ]
  },
  {
-  "title": "AVAS 현장 학습 소개서 (세로) (경량)",
-  "product": "AVAS",
-  "type": "leaflet",
-  "ver": "",
-  "date": "2026-12-04",
-  "desc": "",
-  "files": [
-   {
-    "label": "PDF",
-    "url": "files/leaflet/AVAS%20%ED%98%84%EC%9E%A5%20%ED%95%99%EC%8A%B5%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EC%84%B8%EB%A1%9C%29%20%28%EA%B2%BD%EB%9F%89%29.pdf.enc",
-    "size": 2546268,
-    "enc": true,
-    "name": "AVAS 현장 학습 소개서 (세로) (경량).pdf"
-   }
-  ]
- },
- {
-  "title": "AVAS 현장 학습 소개서 (가로) (경량)",
-  "product": "AVAS",
-  "type": "leaflet",
-  "ver": "",
-  "date": "2026-12-04",
-  "desc": "",
-  "files": [
-   {
-    "label": "PDF",
-    "url": "files/leaflet/AVAS%20%ED%98%84%EC%9E%A5%20%ED%95%99%EC%8A%B5%20%EC%86%8C%EA%B0%9C%EC%84%9C%20%28%EA%B0%80%EB%A1%9C%29%20%28%EA%B2%BD%EB%9F%89%29.pdf.enc",
-    "size": 1602172,
-    "enc": true,
-    "name": "AVAS 현장 학습 소개서 (가로) (경량).pdf"
-   }
-  ]
- },
- {
   "title": "AVAS 제품 소개서 (세로)",
   "product": "AVAS",
   "type": "leaflet",
