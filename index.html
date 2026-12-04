@@ -43,7 +43,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--navy-0) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:20px;min-height:66px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.brand .logo-mark{width:44px;height:28px}
+.brand .logo-img{height:34px;width:auto;display:block}
 .brand .word{font-size:19px}
 .menu{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
 .menu a{display:block;padding:8px 12px;color:var(--ink-2);text-decoration:none;font-size:14.5px;border-radius:6px;white-space:nowrap}
@@ -148,7 +148,7 @@ section.alt{background:var(--paper-2)}
 /* 회사 페이지 */
 .vision{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
 .vision .logo-big{background:var(--navy-1);border-radius:16px;padding:40px 44px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.vision .logo-big .logo-mark{width:200px}
+.vision .logo-big .logo-stack{width:230px;height:auto;display:block}
 .vision .logo-big .word{font-size:34px}
 .vision .logo-big .tg{font-family:var(--f-mark);font-size:11.5px;letter-spacing:.3em;color:var(--ink-2);text-align:center;line-height:1.9}
 .vision h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;margin:8px 0 18px}
@@ -259,7 +259,7 @@ section.alt{background:var(--paper-2)}
 @media (max-width:760px){.lib-item{grid-template-columns:auto 1fr}.lib-dl{grid-column:1/-1;grid-row:auto}.lib-item p{grid-column:1/-1}.lib-search{margin-left:0;width:100%}}
 footer{background:var(--navy-0);color:var(--ink-3);font-size:13px;border-top:1px solid var(--line)}
 footer .wrap{padding-block:34px;display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
-footer .brand .logo-mark{width:38px;height:24px}
+footer .brand .logo-img{height:30px}
 footer .brand .word{font-size:16px}
 
 @media (prefers-reduced-motion:no-preference){
@@ -294,8 +294,7 @@ footer .brand .word{font-size:16px}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home" aria-label="INTERLINK 처음으로">
-      <svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg>
-      <span class="word"><i>I</i>NTER<b><i>L</i>INK</b></span>
+      <img class="logo-img" src="img/logo-h.png" alt="InterLink">
     </a>
     <ul class="menu" id="menu">
       <li><a href="#company">회사 소개</a></li>
@@ -329,7 +328,7 @@ footer .brand .word{font-size:16px}
       </div>
       <div class="hero-mark">
         <div class="ring spin" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
-        <svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg>
+        <img class="logo-mark" src="img/logo-mark.png" alt="" aria-hidden="true">
         <a class="sysdot" href="#cmcs" style="left:50%;top:2%">CMCS</a>
         <a class="sysdot" href="#avas" style="left:96%;top:36%">AVAS</a>
         <a class="sysdot" href="#avms" style="left:80%;top:92%">AVMS</a>
@@ -424,8 +423,7 @@ footer .brand .word{font-size:16px}
   <section class="block">
     <div class="wrap vision">
       <div class="logo-big">
-        <svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg>
-        <span class="word"><i>I</i>NTER<b><i>L</i>INK</b></span>
+        <img class="logo-stack" src="img/logo-full.png" alt="InterLink">
         <span class="tg">CONNECTING NETWORK<br>A BETTER TOMORROW</span>
       </div>
       <div>
@@ -526,7 +524,7 @@ footer .brand .word{font-size:16px}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#home" aria-label="INTERLINK 처음으로"><svg class="logo-mark" viewBox="0 0 518 362" aria-hidden="true"><use href="#mark"/></svg><span class="word"><i>I</i>NTER<b><i>L</i>INK</b></span></a>
+    <a class="brand" href="#home" aria-label="INTERLINK 처음으로"><img class="logo-img" src="img/logo-h.png" alt="InterLink"></a>
     <span class="addr">(주)인터링크 · (14786) 경기도 부천시 소사구 부광로 228, 525호 (더플랫폼R)</span>
     <span>© 2026 INTERLINK Co., Ltd. All rights reserved.</span>
   </div>
