@@ -934,7 +934,7 @@ $('lmAdm').addEventListener('submit',async e=>{e.preventDefault();const tok=$('l
   const put=async(n,v)=>gh('/actions/secrets/'+n,{method:'PUT',body:JSON.stringify({encrypted_value:b64(window.sealedBox(enc.encode(v),pk)),key_id:k.key_id})});
   await put('OLD_PASSWORD',oldp);await put('PASSWORD',newp);
   const t0=Date.now()-5000;
-  await gh('/actions/workflows/rekey.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+  const info=await gh('');await gh('/actions/workflows/rekey.yml/dispatches',{method:'POST',body:JSON.stringify({ref:info.default_branch||'main'})});
   err.textContent='자료를 새 비밀번호로 바꾸는 중입니다. 잠시 기다려 주세요…';
   let done=null;
   for(let i=0;i<60&&!done;i++){await new Promise(r=>setTimeout(r,5000));const rs=await gh('/actions/workflows/rekey.yml/runs?per_page=5');const run=(rs.workflow_runs||[]).find(r=>Date.parse(r.created_at)>=t0);if(run&&run.status==='completed')done=run}
