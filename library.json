@@ -1,20 +1,5 @@
 [
  {
-  "title": "ITP 카탈로그",
-  "product": "PCCS",
-  "type": "leaflet",
-  "ver": "",
-  "date": "2026-12-04",
-  "desc": "",
-  "files": [
-   {
-    "label": "PDF",
-    "url": "files/leaflet/ITP%20%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8.pdf",
-    "size": 3712316
-   }
-  ]
- },
- {
   "title": "ITP 제품 설명서 (세로)",
   "product": "PCCS",
   "type": "leaflet",
@@ -26,21 +11,6 @@
     "label": "PDF",
     "url": "files/leaflet/ITP%20%EC%A0%9C%ED%92%88%20%EC%84%A4%EB%AA%85%EC%84%9C%20%28%EC%84%B8%EB%A1%9C%29.pdf",
     "size": 3572737
-   }
-  ]
- },
- {
-  "title": "ITP 데이터시트",
-  "product": "PCCS",
-  "type": "leaflet",
-  "ver": "",
-  "date": "2026-12-04",
-  "desc": "",
-  "files": [
-   {
-    "label": "PDF",
-    "url": "files/leaflet/ITP%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%8B%9C%ED%8A%B8.pdf",
-    "size": 1600104
    }
   ]
  },
