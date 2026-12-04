@@ -1,5 +1,125 @@
 [
  {
+  "title": "SysRemoteManager 사용 설명서",
+  "product": "DMRS",
+  "type": "manual",
+  "ver": "1.31.0",
+  "date": "2026-12-04",
+  "desc": "현장 PC 의 상태를 보고 원격 제어·파일 전송·업데이트를 하는 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/SysRemoteManager_1.31.0_manual.pdf.enc",
+    "size": 1428580,
+    "enc": true,
+    "name": "SysRemoteManager_1.31.0_manual.pdf"
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/SysRemoteManager_1.31.0_manual.html.enc",
+    "size": 2494511,
+    "enc": true,
+    "name": "SysRemoteManager_1.31.0_manual.html"
+   }
+  ]
+ },
+ {
+  "title": "SysRelayClient 사용 설명서",
+  "product": "DMRS",
+  "type": "manual",
+  "ver": "1.5.0",
+  "date": "2026-12-04",
+  "desc": "설치 없이 실행해 인터넷으로 원격 지원을 받게 하는 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/SysRelayClient_1.5.0_manual.pdf.enc",
+    "size": 256391,
+    "enc": true,
+    "name": "SysRelayClient_1.5.0_manual.pdf"
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/SysRelayClient_1.5.0_manual.html.enc",
+    "size": 167802,
+    "enc": true,
+    "name": "SysRelayClient_1.5.0_manual.html"
+   }
+  ]
+ },
+ {
+  "title": "ItpSetting 사용 설명서",
+  "product": "PCCS",
+  "type": "manual",
+  "ver": "2.1.0",
+  "date": "2026-12-04",
+  "desc": "인터컴 단말을 검색해 설정하고 펌웨어를 올리는 설치·점검용 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/ItpSetting_2.1.0_manual.pdf.enc",
+    "size": 677840,
+    "enc": true,
+    "name": "ItpSetting_2.1.0_manual.pdf"
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/ItpSetting_2.1.0_manual.html.enc",
+    "size": 782937,
+    "enc": true,
+    "name": "ItpSetting_2.1.0_manual.html"
+   }
+  ]
+ },
+ {
+  "title": "ItpManager 사용 설명서",
+  "product": "PCCS",
+  "type": "manual",
+  "ver": "2.3.1",
+  "date": "2026-12-04",
+  "desc": "인터컴 단말 상태 확인·통화·방송·비상벨 수신을 하는 관제 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/ItpManager_2.3.1_manual.pdf.enc",
+    "size": 1861817,
+    "enc": true,
+    "name": "ItpManager_2.3.1_manual.pdf"
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/ItpManager_2.3.1_manual.html.enc",
+    "size": 3026287,
+    "enc": true,
+    "name": "ItpManager_2.3.1_manual.html"
+   }
+  ]
+ },
+ {
+  "title": "ItpEmerMonitor 사용 설명서",
+  "product": "PCCS",
+  "type": "manual",
+  "ver": "2.0.0",
+  "date": "2026-12-04",
+  "desc": "여러 서버의 비상벨을 큰 화면에 보여 주는 모니터 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/ItpEmerMonitor_2.0.0_manual.pdf.enc",
+    "size": 637152,
+    "enc": true,
+    "name": "ItpEmerMonitor_2.0.0_manual.pdf"
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/ItpEmerMonitor_2.0.0_manual.html.enc",
+    "size": 683760,
+    "enc": true,
+    "name": "ItpEmerMonitor_2.0.0_manual.html"
+   }
+  ]
+ },
+ {
   "title": "ITP 카탈로그",
   "product": "PCCS",
   "type": "etc",
@@ -98,6 +218,30 @@
     "size": 3355866,
     "enc": true,
     "name": "DMRS 원격 관리 제품 소개서 (가로).pdf"
+   }
+  ]
+ },
+ {
+  "title": "AvasManager 사용 설명서",
+  "product": "AVAS",
+  "type": "manual",
+  "ver": "1.22.3",
+  "date": "2026-12-04",
+  "desc": "AI 영상 분석 서버의 카메라·경보·이력을 보고 설정하는 관제 프로그램",
+  "files": [
+   {
+    "label": "PDF",
+    "url": "files/manual/AvasManager_1.22.3_manual.pdf.enc",
+    "size": 2558472,
+    "enc": true,
+    "name": "AvasManager_1.22.3_manual.pdf"
+   },
+   {
+    "label": "HTML",
+    "url": "files/manual/AvasManager_1.22.3_manual.html.enc",
+    "size": 4577708,
+    "enc": true,
+    "name": "AvasManager_1.22.3_manual.html"
    }
   ]
  },
